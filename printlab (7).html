@@ -1,0 +1,3143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1110">
+  <meta name="description" content="Christmas Sale! Discover unique 3D printed dragons, fidgets, accessories and custom creations with 40% OFF.">
+  <title>PRINTLAB 🎄 | 3D Printed Creations — 40% OFF Christmas Sale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c100f;
+      --surface: #151b19;
+      --surface2: #1d2522;
+      --text: #f7faf8;
+      --muted: #9eb0a8;
+      --accent: #ff3b4e;       /* Festive Christmas Red */
+      --green: #2ecc71;        /* Holly Evergreen */
+      --gold: #ffd166;         /* Warm Holiday Gold */
+      --snow: #ffffff;
+      --border: rgba(255, 255, 255, .1);
+      --bounce-ease: cubic-bezier(.22, 1.55, .45, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(46, 204, 113, .08), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(255, 59, 78, .08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: auto; position: relative; z-index: 2; }
+
+    /* SNOWFALL CANVAS */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ANNOUNCEMENT BAR */
+    .announcement {
+      background: linear-gradient(90deg, #b81d2c, var(--accent), #1f8a4c, var(--accent), #b81d2c);
+      background-size: 200% 100%;
+      animation: festiveShimmer 8s linear infinite;
+      color: #fff;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 3px rgba(0,0,0,.35);
+      position: relative;
+      z-index: 101;
+    }
+
+    @keyframes festiveShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* CHRISTMAS FAIRY LIGHTS STRAND */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      height: 18px;
+      overflow: hidden;
+      pointer-events: none;
+      position: relative;
+      z-index: 99;
+      margin-bottom: -10px;
+    }
+    .fairy-lights::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, .16);
+    }
+    .bulb {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 2px;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ff3b4e; box-shadow: 0 2px 10px #ff3b4e; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #2ecc71; box-shadow: 0 2px 10px #2ecc71; animation-delay: .45s; }
+    .bulb:nth-child(4n+3) { background: #ffd166; box-shadow: 0 2px 10px #ffd166; animation-delay: .9s; }
+    .bulb:nth-child(4n+4) { background: #5bc0ff; box-shadow: 0 2px 10px #5bc0ff; animation-delay: 1.35s; }
+
+    @keyframes twinkle {
+      0% { opacity: .45; transform: scale(.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* NAVIGATION */
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 16, 15, .88);
+      backdrop-filter: blur(18px);
+      padding: 0 4%;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      padding-top: 6px;
+    }
+    .logo span.dot { color: var(--accent); }
+    .logo-p-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .santa-hat-svg {
+      position: absolute;
+      top: -17px;
+      left: -10px;
+      width: 28px;
+      height: 24px;
+      transform: rotate(-18deg);
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,.45));
+      transition: transform .35s var(--bounce-ease);
+    }
+    .logo:hover .santa-hat-svg {
+      transform: rotate(-28deg) translateY(-2px) scale(1.1);
+    }
+
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 13px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold); }
+
+    .cart-button, .primary-button {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), #d92638);
+      color: #fff;
+      padding: 12px 19px;
+      border-radius: 10px;
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(255, 59, 78, .25);
+    }
+    .cart-button:hover, .primary-button:hover {
+      transform: translateY(-5px) scale(1.045) rotate(-1deg);
+      box-shadow: 0 14px 28px rgba(255, 59, 78, .38);
+    }
+    #cartCount {
+      background: var(--gold);
+      color: #141414;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 5px;
+      font-weight: 900;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+      padding: 75px 0;
+    }
+    .sale-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(46, 204, 113, .14);
+      border: 1px solid rgba(46, 204, 113, .45);
+      color: var(--green);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      margin-bottom: 18px;
+    }
+    .sale-pill span {
+      background: var(--accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: .99;
+      letter-spacing: -3.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero h1 em { font-style: normal; color: var(--green); }
+    .hero p { color: var(--muted); max-width: 480px; line-height: 1.8; font-size: 15px; margin-bottom: 30px; }
+
+    .hero-visual {
+      min-height: 400px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 59, 78, .22), transparent 55%),
+        radial-gradient(circle at 25% 80%, rgba(46, 204, 113, .18), transparent 50%),
+        linear-gradient(145deg, #1b2421, #101513);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,.35);
+    }
+    /* Snow cap on hero visual */
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,.35), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-badge-40 {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--gold);
+      color: #141414;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      transform: rotate(6deg);
+      box-shadow: 0 10px 24px rgba(0,0,0,.35);
+      z-index: 3;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .hero-badge-40 small {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      z-index: 1;
+      transition: transform .8s var(--bounce-ease), filter .4s ease;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: var(--accent);
+      opacity: .14;
+      filter: blur(85px);
+      border-radius: 50%;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-16px) rotate(2deg); }
+    }
+
+    /* SECTION HEADINGS */
+    .section { padding: 80px 0; }
+    .eyebrow { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 3px; margin-bottom: 14px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 35px; }
+    .section-heading h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 4vw, 43px); letter-spacing: -1.5px; }
+    .section-heading p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+
+    /* PRODUCTS */
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Frosty snow top edge */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, rgba(255,255,255,.7), rgba(255,255,255,.25), rgba(255,255,255,.75));
+      z-index: 4;
+      pointer-events: none;
+    }
+    .product-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      animation: cardSpring .7s var(--bounce-ease) both;
+    }
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.025) rotate(-.35deg);
+      border-color: rgba(255, 209, 102, .45);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, .35), 0 0 0 1px rgba(255, 59, 78, .18);
+    }
+
+    .discount-ribbon {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 9px;
+      border-radius: 8px;
+      z-index: 5;
+      box-shadow: 0 4px 12px rgba(255, 59, 78, .4);
+      letter-spacing: .5px;
+    }
+
+    .product-image {
+      height: 220px;
+      background: radial-gradient(circle at center, #25302c, #171e1c);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .65s var(--bounce-ease), filter .4s ease;
+    }
+    .product-card:hover .product-image img {
+      transform: scale(1.12) rotate(2deg);
+      filter: saturate(1.12);
+    }
+
+    .product-info { padding: 17px; display: flex; flex-direction: column; flex: 1; }
+    .product-info h3 { font-size: 15px; margin-bottom: 7px; }
+    .product-info p { color: var(--muted); font-size: 12px; line-height: 1.6; min-height: 38px; }
+
+    /* HOLIDAY PRICING */
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 13px 0;
+    }
+    .price-now {
+      color: var(--green);
+      font-size: 19px;
+      font-weight: 800;
+    }
+    .price-before {
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: line-through;
+      opacity: .75;
+    }
+    .price-save-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(255, 209, 102, .12);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .stock {
+      font-size: 10px;
+      display: inline-block;
+      align-self: flex-start;
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: rgba(46, 204, 113, .14);
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 12px;
+      animation: badgeBob 3.2s ease-in-out infinite;
+    }
+    .stock.low { color: var(--gold); background: rgba(255, 209, 102, .14); }
+    .stock.out { color: #ff8b8b; background: rgba(255, 59, 78, .14); animation: none; }
+    .product-card.sold-out .product-image img { filter: grayscale(.85) brightness(.6); }
+    .product-card.sold-out .discount-ribbon { background: #555; box-shadow: none; }
+    .add-button:disabled { background: #2a3330; color: var(--muted); cursor: not-allowed; transform: none; box-shadow: none; filter: none; }
+    .stock-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stock-picker label { cursor: pointer; }
+    .stock-picker input { display: none; }
+    .stock-picker span {
+      display: block; text-align: center; padding: 10px 6px; border-radius: 9px; font-size: 11px; font-weight: 800;
+      border: 1px solid var(--border); color: var(--muted); transition: all .2s ease;
+    }
+    .stock-picker input:checked + span.s-in { border-color: var(--green); color: var(--green); background: rgba(46,204,113,.12); }
+    .stock-picker input:checked + span.s-low { border-color: var(--gold); color: var(--gold); background: rgba(255,209,102,.12); }
+    .stock-picker input:checked + span.s-out { border-color: #ff8b8b; color: #ff8b8b; background: rgba(255,59,78,.12); }
+
+    .add-button {
+      background: linear-gradient(135deg, #2ecc71, #22a85b);
+      color: #0b140f;
+      border: none;
+      border-radius: 9px;
+      width: 100%;
+      padding: 12px;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: auto;
+    }
+    .add-button:hover {
+      transform: translateY(-4px) scale(1.035);
+      box-shadow: 0 10px 22px rgba(46, 204, 113, .28);
+      filter: brightness(1.05);
+    }
+
+    /* COLOUR SELECTOR */
+    .color-options { display: flex; gap: 9px; margin: 10px 0 12px; }
+    .color-dot {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, .28);
+      cursor: pointer;
+    }
+    .color-dot.selected {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      animation: colourPop .42s var(--bounce-ease);
+    }
+    .color-dot:hover { transform: scale(1.35) rotate(9deg); }
+    .color-name { font-size: 11px; color: var(--muted); }
+
+    /* COLOURS PANEL */
+    .colour-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+    .colour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: 20px 0; }
+    .colour-item { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 13px; }
+    .colour-item:hover { transform: translateX(5px); color: var(--text); }
+    .colour-circle { width: 35px; height: 35px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); }
+    .colour-circle:hover { transform: scale(1.18) rotate(12deg); box-shadow: 0 7px 18px rgba(0, 0, 0, .35); }
+    .colour-status { color: var(--green); font-size: 11px; font-weight: 800; margin-bottom: 12px; }
+    .coming-status { color: #aaa; }
+
+    /* CUSTOM ORDER */
+    .custom-section {
+      background:
+        radial-gradient(circle at 80% 30%, rgba(255, 59, 78, .15), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(46, 204, 113, .12), transparent 45%),
+        var(--surface);
+      border: 1px solid rgba(255, 209, 102, .22);
+      border-radius: 25px;
+      padding: 50px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .custom-section h2 { font-family: 'Space Grotesk', sans-serif; font-size: 42px; line-height: 1.1; margin: 15px 0; }
+    .custom-section p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .custom-list { color: var(--muted); line-height: 2.2; font-size: 13px; margin: 15px 0; }
+    .custom-form { display: grid; gap: 12px; }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0e1312;
+      color: white;
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+      border-radius: 9px;
+      outline: none;
+    }
+    input:hover, select:hover, textarea:hover { border-color: rgba(255, 209, 102, .45); transform: translateY(-2px); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 8px 22px rgba(255, 209, 102, .12);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+
+    /* DELIVERY */
+    .delivery-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 17px;
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .delivery-card:hover {
+      transform: translateY(-7px) scale(1.015);
+      border-color: rgba(46, 204, 113, .45);
+      box-shadow: 0 15px 32px rgba(0, 0, 0, .25);
+    }
+    .delivery-icon { font-size: 34px; }
+    .delivery-card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 5px; }
+
+    /* CONTACT */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 30px;
+      border: 1px solid rgba(255, 59, 78, .3);
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 59, 78, .12), rgba(46, 204, 113, .08));
+    }
+    .contact-card p { max-width: 560px; margin: 10px 0 0; color: var(--muted); }
+    .contact-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #121212;
+      font-weight: 900;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .contact-email:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 30px rgba(255, 209, 102, .28); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 45px 0;
+      color: var(--muted);
+      font-size: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+    /* CART DRAWER */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .75);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: .3s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: auto; }
+    .cart-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(440px, 100%);
+      background: #151b19;
+      border-left: 1px solid var(--border);
+      padding: 25px;
+      transform: translateX(100%);
+      transition: transform .48s var(--bounce-ease);
+      overflow-y: auto;
+    }
+    .cart-overlay.open .cart-panel { transform: translateX(0); }
+    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .cart-close { border: 0; background: transparent; color: white; font-size: 28px; }
+    .cart-close:hover { transform: rotate(90deg) scale(1.2); color: var(--accent); }
+    .cart-item {
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      animation: itemSpring .45s var(--bounce-ease) both;
+    }
+    .cart-item small { color: var(--muted); display: block; margin-top: 4px; }
+    .cart-item-prices { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+    .cart-item-now { color: var(--green); font-weight: 800; font-size: 13px; }
+    .cart-item-before { color: var(--muted); text-decoration: line-through; font-size: 12px; }
+    .remove { background: transparent; border: none; color: #ff7777; font-weight: 700; font-size: 12px; }
+    .remove:hover { transform: scale(1.12) rotate(-3deg); }
+
+    .cart-summary-box {
+      background: rgba(46, 204, 113, .08);
+      border: 1px solid rgba(46, 204, 113, .25);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 20px 0;
+    }
+    .cart-savings {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 20px;
+    }
+    .cart-checkout { display: grid; gap: 12px; }
+    .notice { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* CUSTOM TOAST MESSAGE (replaces alert()) */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #17211e;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 14px 22px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .4s var(--bounce-ease), opacity .3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 90vw;
+    }
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* TRANSITIONS & KEYFRAMES */
+    a, button, .product-card, .delivery-card, .colour-item, .colour-circle,
+    input, select, textarea, .logo, .stock, .primary-button, .cart-button, .contact-email {
+      transition:
+        transform .32s var(--bounce-ease),
+        box-shadow .32s ease,
+        border-color .25s ease,
+        background-color .25s ease,
+        color .25s ease,
+        filter .25s ease;
+    }
+    button:active, .primary-button:active, .cart-button:active, .add-button:active {
+      transform: scale(.91) translateY(2px);
+    }
+    .logo:hover { transform: scale(1.07) rotate(-2deg); }
+    .nav-links a { display: inline-block; }
+    .nav-links a:hover { transform: translateY(-4px) scale(1.08); }
+    .hero-visual { transition: transform .55s var(--bounce-ease), border-color .3s ease; }
+    .hero-visual:hover { transform: translateY(-8px) rotate(1deg) scale(1.015); border-color: rgba(255, 209, 102, .45); }
+    .hero-visual:hover img { transform: scale(1.05); filter: saturate(1.12); }
+    .section-heading h2 { transition: transform .4s var(--bounce-ease); transform-origin: left center; }
+    .section-heading h2:hover { transform: translateX(5px) scale(1.025); }
+
+    .reveal { opacity: 0; transform: translateY(34px) scale(.975); transition: opacity .75s ease, transform .85s var(--bounce-ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+    @keyframes cardSpring {
+      0% { transform: translateY(28px) scale(.94); }
+      70% { transform: translateY(-5px) scale(1.015); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes colourPop {
+      0% { transform: scale(.7); }
+      65% { transform: scale(1.45); }
+      100% { transform: scale(1); }
+    }
+    @keyframes badgeBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes itemSpring {
+      0% { opacity: 0; transform: translateX(24px) scale(.94); }
+      75% { opacity: 1; transform: translateX(-4px) scale(1.015); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @media (max-width: 850px) {
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .hero { grid-template-columns: 1fr; }
+      .custom-section { grid-template-columns: 1fr; }
+      .colour-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 650px) {
+      .contact-card { align-items: flex-start; flex-direction: column; padding: 22px; }
+      .contact-email { font-size: 14px; }
+    }
+    @media (max-width: 500px) {
+      .products { grid-template-columns: 1fr; }
+      .product-image { height: 250px; }
+      .hero h1 { letter-spacing: -2px; }
+      .custom-section { padding: 25px; }
+      .section-heading { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    /* ================= NEW: ACCOUNT / LOGIN (top-left) ================= */
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .login-button {
+      border: 1px solid rgba(255, 209, 102, .55);
+      background: rgba(255, 209, 102, .08);
+      color: var(--gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .login-button:hover { background: rgba(255, 209, 102, .18); transform: translateY(-3px) scale(1.04); }
+    .account-wrap { position: relative; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--accent), #1f8a4c);
+      color: #fff; font-weight: 900; font-size: 17px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; padding: 0;
+    }
+    .avatar .staff-dot {
+      position: absolute; bottom: -4px; right: -6px;
+      background: var(--gold); color: #141414; font-size: 9px; font-weight: 900;
+      border-radius: 6px; padding: 1px 4px; letter-spacing: .5px;
+    }
+    .account-menu {
+      position: absolute; top: calc(100% + 10px); left: 0;
+      min-width: 230px;
+      background: #17211e; border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.5);
+      opacity: 0; pointer-events: none; transform: translateY(-6px);
+      transition: opacity .2s ease, transform .3s var(--bounce-ease);
+      z-index: 150;
+    }
+    .account-wrap::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
+    .account-wrap:hover .account-menu,
+    .account-wrap:focus-within .account-menu,
+    .account-wrap.open .account-menu { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .account-menu .who { padding: 6px 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .account-menu .who strong { display: block; font-size: 14px; }
+    .account-menu .who small { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+    .account-menu button {
+      display: block; width: 100%; text-align: left;
+      background: transparent; border: 0; color: var(--text);
+      padding: 10px 8px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+    .account-menu button:hover { background: rgba(255,255,255,.06); color: var(--gold); }
+
+    .role-badge {
+      display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 6px; vertical-align: middle;
+    }
+    .role-admin { background: var(--gold); color: #141414; }
+    .role-op { background: rgba(91, 192, 255, .18); color: #5bc0ff; border: 1px solid rgba(91,192,255,.4); }
+    .role-user { background: rgba(255,255,255,.08); color: var(--muted); }
+    .buyer-badge { background: rgba(46, 204, 113, .15); color: var(--green); }
+    .support-badge { background: var(--accent); color: #fff; }
+
+    /* ================= NEW: GENERIC MODAL ================= */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.75); z-index: 300;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 50px 14px; overflow-y: auto;
+      opacity: 0; pointer-events: none; transition: opacity .25s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      width: min(520px, 100%);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 26px; position: relative;
+      transform: translateY(20px) scale(.97); transition: transform .45s var(--bounce-ease);
+      box-shadow: 0 30px 70px rgba(0,0,0,.55);
+    }
+    .modal.wide { width: min(980px, 100%); }
+    .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+    .modal::before {
+      content: ""; position: absolute; top: 0; left: 18px; right: 18px; height: 4px; border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--green));
+    }
+    .modal-close {
+      position: absolute; top: 12px; right: 14px; border: 0; background: transparent;
+      color: #fff; font-size: 28px; line-height: 1;
+    }
+    .modal-close:hover { transform: rotate(90deg) scale(1.2); color: var(--accent); }
+    .modal h2 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -1px; margin-bottom: 6px; padding-right: 30px; }
+    .modal .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; line-height: 1.6; }
+    .form-grid { display: grid; gap: 11px; }
+    .form-grid label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .form-error { color: #ff7777; font-size: 12px; font-weight: 700; min-height: 16px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 12px;
+    }
+    .tab.active { background: rgba(255, 209, 102, .12); border-color: rgba(255,209,102,.5); color: var(--gold); }
+    .ghost-button {
+      border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text);
+      padding: 10px 14px; border-radius: 9px; font-weight: 700; font-size: 12px;
+    }
+    .ghost-button:hover { border-color: rgba(255,209,102,.5); color: var(--gold); transform: translateY(-2px); }
+    .danger-button {
+      border: 1px solid rgba(255, 119, 119, .4); background: rgba(255, 59, 78, .1); color: #ff8b8b;
+      padding: 8px 12px; border-radius: 9px; font-weight: 700; font-size: 12px;
+    }
+    .danger-button:hover { background: rgba(255, 59, 78, .22); }
+    .small-button { padding: 7px 11px; font-size: 11px; }
+    .muted { color: var(--muted); }
+    .empty-state { color: var(--muted); font-size: 13px; padding: 22px; text-align: center; border: 1px dashed var(--border); border-radius: 14px; }
+    .hint { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+    /* ================= NEW: PRODUCT EXTRAS ================= */
+    .rating-link {
+      background: transparent; border: 0; color: var(--gold); font-size: 12px; font-weight: 700;
+      padding: 0; margin-bottom: 8px; text-align: left; align-self: flex-start;
+    }
+    .rating-link span { color: var(--muted); font-weight: 600; }
+    .rating-link:hover { transform: translateX(3px); }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+    .stars .off { color: rgba(255,255,255,.18); }
+    .staff-tools {
+      position: absolute; top: 12px; left: 12px; z-index: 6; display: flex; gap: 6px;
+    }
+    .staff-tools button {
+      border: 0; border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: 800;
+      background: rgba(12,16,15,.85); color: var(--gold); backdrop-filter: blur(6px);
+    }
+    .staff-tools button.del { color: #ff8b8b; }
+    .add-slot {
+      border: 2px dashed rgba(255, 209, 102, .4); border-radius: 18px; min-height: 420px;
+      background: rgba(255, 209, 102, .03); color: var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      font-weight: 800; font-size: 14px;
+    }
+    .add-slot .plus { font-size: 54px; line-height: 1; }
+    .add-slot:hover { background: rgba(255, 209, 102, .08); transform: translateY(-8px) scale(1.02); }
+    .size-row { display: grid; grid-template-columns: 1fr 120px 40px; gap: 8px; }
+    .size-row button { border: 0; background: rgba(255,59,78,.12); color: #ff8b8b; border-radius: 9px; font-weight: 900; }
+    .img-preview { width: 100%; max-height: 180px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+
+    /* ================= NEW: REVIEWS ================= */
+    .reviews-summary {
+      display: flex; gap: 26px; align-items: center; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px; margin-bottom: 20px;
+    }
+    .big-rating { font-family: 'Space Grotesk', sans-serif; font-size: 54px; font-weight: 800; line-height: 1; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .review-card:hover { border-color: rgba(255,209,102,.4); transform: translateY(-5px); }
+    .review-card .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .review-card p { color: var(--muted); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+    .review-card .product-tag { font-size: 11px; color: var(--green); font-weight: 700; }
+    .star-picker { display: flex; gap: 4px; }
+    .star-picker button { background: transparent; border: 0; font-size: 28px; color: rgba(255,255,255,.2); padding: 0 2px; }
+    .star-picker button.on { color: var(--gold); }
+    .star-picker button:hover { transform: scale(1.25) rotate(-8deg); }
+    .review-list { display: grid; gap: 12px; max-height: 340px; overflow-y: auto; margin: 14px 0 18px; padding-right: 4px; }
+
+    /* ================= NEW: SUPPORT ================= */
+    .support-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; align-items: start; }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+    }
+    .panel h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 10px; }
+    .email-box {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: #0e1312; border: 1px solid rgba(255,209,102,.35); border-radius: 12px; padding: 12px 14px; margin: 12px 0;
+    }
+    .email-box code { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--gold); font-size: 15px; overflow-wrap: anywhere; flex: 1; }
+    details.faq { border-bottom: 1px solid var(--border); padding: 12px 0; }
+    details.faq summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+    details.faq p { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 8px; }
+    .ticket-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,.02);
+      width: 100%; color: var(--text); text-align: left; margin-bottom: 9px;
+    }
+    .ticket-row:hover { border-color: rgba(255,209,102,.45); transform: translateX(4px); }
+    .ticket-row small { display: block; color: var(--muted); margin-top: 3px; font-size: 11px; }
+    .status { font-size: 10px; font-weight: 900; letter-spacing: 1px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+    .status-open { background: rgba(255, 209, 102, .15); color: var(--gold); }
+    .status-answered { background: rgba(46, 204, 113, .15); color: var(--green); }
+    .status-closed { background: rgba(255,255,255,.07); color: var(--muted); }
+    .status-pending { background: rgba(255, 209, 102, .15); color: var(--gold); }
+    .status-completed { background: rgba(46, 204, 113, .15); color: var(--green); }
+    .status-cancelled { background: rgba(255, 59, 78, .12); color: #ff8b8b; }
+    .thread { display: grid; gap: 10px; max-height: 380px; overflow-y: auto; margin: 14px 0; padding-right: 4px; }
+    .msg { padding: 12px 14px; border-radius: 14px; font-size: 13px; line-height: 1.6; max-width: 88%; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .msg .from { display: block; font-size: 11px; font-weight: 800; margin-bottom: 4px; white-space: normal; }
+    .msg.user { background: #0e1312; border: 1px solid var(--border); justify-self: end; }
+    .msg.support { background: linear-gradient(135deg, rgba(255,59,78,.16), rgba(46,204,113,.1)); border: 1px solid rgba(255,59,78,.35); justify-self: start; }
+    .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    /* ================= NEW: BLOG ================= */
+    .blog-layout { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+    .composer { position: sticky; top: 100px; }
+    .rules { color: var(--muted); font-size: 12px; line-height: 1.9; margin: 10px 0 14px; }
+    .image-picker {
+      border: 2px dashed var(--border); border-radius: 12px; padding: 16px; text-align: center;
+      color: var(--muted); font-size: 12px; cursor: pointer; display: block;
+    }
+    .image-picker:hover { border-color: rgba(255,209,102,.5); color: var(--gold); }
+    .image-picker input { display: none; }
+    .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .thumb { position: relative; aspect-ratio: 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb button {
+      position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%;
+      border: 0; background: rgba(0,0,0,.75); color: #fff; font-size: 12px; line-height: 1; padding: 0;
+    }
+    .char-count { font-size: 11px; color: var(--muted); text-align: right; }
+    .feed { display: grid; gap: 18px; }
+    .post { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .post:hover { border-color: rgba(255,209,102,.3); }
+    .post-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .post-head .avatar { width: 38px; height: 38px; font-size: 15px; cursor: default; }
+    .post-head small { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+    .post-text { font-size: 14px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .post-images { display: grid; gap: 6px; margin-top: 14px; border-radius: 14px; overflow: hidden; }
+    .post-images.n1 { grid-template-columns: 1fr; }
+    .post-images.n2, .post-images.n4 { grid-template-columns: 1fr 1fr; }
+    .post-images.n3, .post-images.n5 { grid-template-columns: repeat(3, 1fr); }
+    .post-images button { border: 0; padding: 0; background: #0e1312; aspect-ratio: 4 / 3; overflow: hidden; }
+    .post-images.n1 button { aspect-ratio: 16 / 10; }
+    .post-images img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--bounce-ease); }
+    .post-images button:hover img { transform: scale(1.06); }
+    .post-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .post-actions button {
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 700;
+    }
+    .post-actions button:hover { color: var(--gold); border-color: rgba(255,209,102,.45); }
+    .post-actions button.liked { color: var(--accent); border-color: rgba(255,59,78,.5); }
+    .flagged { border-color: rgba(255, 59, 78, .55) !important; }
+    .lightbox-img { width: 100%; border-radius: 12px; max-height: 75vh; object-fit: contain; background: #0e1312; }
+
+    /* ================= NEW: DASHBOARD ================= */
+    .dash { display: grid; grid-template-columns: 210px 1fr; gap: 22px; }
+    .dash-nav { display: grid; gap: 6px; align-content: start; }
+    .dash-nav .tab { text-align: left; width: 100%; }
+    .dash-content { min-width: 0; }
+    .dash-content h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; margin-bottom: 12px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .stat { background: #0e1312; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 24px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .list-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    .list-row .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .list-row small { color: var(--muted); display: block; margin-top: 3px; font-size: 11px; overflow-wrap: anywhere; }
+    .mini-thumb { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+
+    .nav-links a.tg-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #fff; background: linear-gradient(135deg, #2aabee, #229ed9);
+      padding: 7px 12px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(42, 171, 238, .3);
+    }
+    .nav-links a.tg-link:hover { color: #fff; box-shadow: 0 8px 20px rgba(42, 171, 238, .45); }
+    /* ===== Editable hero visual ===== */
+    .hero-fallback {
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      color: var(--gold); font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 20px; text-align: center; padding: 30px;
+    }
+    .hero-fallback-icon { font-size: 70px; animation: float 4s ease-in-out infinite; }
+    .hero-caption {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 3;
+      background: rgba(12, 16, 15, .72); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.14); border-radius: 14px;
+      padding: 12px 16px; font-size: 13px; font-weight: 700; line-height: 1.5;
+    }
+    .hero-caption:empty { display: none; }
+    #heroTools { position: absolute; top: 18px; left: 18px; z-index: 4; }
+    #heroTools button {
+      border: 0; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 800;
+      background: rgba(12,16,15,.85); color: var(--gold); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,209,102,.45);
+    }
+    #heroTools button:hover { background: rgba(255,209,102,.15); }
+    .nav-links a.gift-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: #141414; background: linear-gradient(135deg, var(--gold), #ffb347);
+      padding: 7px 12px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 4px 14px rgba(255, 209, 102, .3);
+    }
+    .nav-links a.gift-link:hover { color: #141414; box-shadow: 0 8px 20px rgba(255, 209, 102, .45); }
+    .gift-input { text-transform: uppercase; letter-spacing: 3px; font-family: 'Space Grotesk', sans-serif; font-weight: 800; font-size: 18px; text-align: center; }
+    .gift-code-text { font-family: 'Space Grotesk', sans-serif; letter-spacing: 2px; color: var(--gold); }
+    .cart-code { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--green); font-weight: 700; margin-bottom: 8px; }
+    .cart-code button { background: transparent; border: 0; color: #ff8b8b; font-size: 11px; font-weight: 700; }
+    .gift-open { background: transparent; border: 1px dashed rgba(255,209,102,.5); color: var(--gold); width: 100%; padding: 10px; border-radius: 9px; font-weight: 800; font-size: 12px; margin-bottom: 10px; }
+    .gift-open:hover { background: rgba(255,209,102,.08); }
+    .footer-email { color: var(--gold); font-weight: 700; }
+    .footer-email:hover { text-decoration: underline; }
+
+    @media (max-width: 850px) {
+      nav { height: auto; flex-wrap: wrap; padding: 12px 4%; gap: 10px; }
+      .nav-links {
+        display: flex; order: 3; width: 100%; overflow-x: auto; gap: 18px; padding-bottom: 4px;
+        white-space: nowrap; scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a.tg-link, .nav-links a.gift-link { order: -1; flex-shrink: 0; }
+      .support-layout, .blog-layout { grid-template-columns: 1fr; }
+      .composer { position: static; }
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .dash { grid-template-columns: 1fr; }
+      .dash-nav { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    }
+    @media (max-width: 500px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .logo { font-size: 22px; }
+      .modal { padding: 20px; }
+      .size-row { grid-template-columns: 1fr 90px 36px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- FALLING SNOW CANVAS -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- CHRISTMAS SALE ANNOUNCEMENT -->
+  <div class="announcement">
+    🎄 CHRISTMAS SALE: 40% OFF EVERYTHING · HOLIDAY GIFTS &amp; CUSTOM ORDERS WELCOME 🎁
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <nav>
+    <div class="nav-left">
+      <!-- LOGIN button / account icon (top-left) -->
+      <div id="accountArea"></div>
+      <a class="logo" href="#">
+        <span class="logo-p-wrap">
+          <svg class="santa-hat-svg" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 40C14 18 32 6 52 14C46 22 44 31 44 40H12Z" fill="#FF3B4E"/>
+            <path d="M28 11C37 9 46 11 52 14C48 18 46 22 45 26C39 20 33 15 28 11Z" fill="#D92638"/>
+            <circle cx="54" cy="15" r="6.5" fill="#FFFFFF"/>
+            <rect x="7" y="36" width="42" height="11" rx="5.5" fill="#FFFFFF"/>
+          </svg>P</span>RINTLAB<span class="dot">.</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="#shop">🎁 Shop</a>
+      <a href="#reviews">⭐ Reviews</a>
+      <a href="#blog">📝 Blog</a>
+      <a href="#support">🛟 Support</a>
+      <a href="#custom">✨ Custom</a>
+      <a href="#contact">✉️ Contact</a>
+      <a class="gift-link" href="#" onclick="event.preventDefault(); openGiftCode()">🎁 Gift code</a>
+      <a class="tg-link" href="https://t.me/+5SsUkWyXp8piZWM0" target="_blank" rel="noopener noreferrer" aria-label="PRINTLAB Telegram channel">
+        <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5z"/></svg>
+        Telegram
+      </a>
+    </div>
+    <button class="cart-button" onclick="toggleCart()">
+      🎅 BAG <span id="cartCount">0</span>
+    </button>
+  </nav>
+
+  <!-- FAIRY LIGHTS GARLAND -->
+  <div class="fairy-lights" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="sale-pill">❄️ HOLIDAY EVENT <span>40% OFF EVERYTHING</span></div>
+        <h1>Made to <span>move.</span><br>Gifted to <em>amaze.</em></h1>
+        <p>
+          Discover unique 3D printed Christmas gifts &amp; creations — now at <strong>40% OFF</strong> across the entire store! From articulated dragons and satisfying fidgets to personalised stocking stuffers.
+        </p>
+        <a href="#shop" class="primary-button">🎄 SHOP 40% OFF SALE →</a>
+      </div>
+      <div class="hero-visual" id="heroVisual">
+        <div id="heroTools"></div>
+        <div class="hero-badge-40" id="heroBadge">
+          <span id="heroBadgeMain">40% OFF</span>
+          <small id="heroBadgeSmall">Xmas Deal</small>
+        </div>
+        <div class="hero-glow"></div>
+        <div class="hero-fallback" id="heroFallback">
+          <div class="hero-fallback-icon">🎄</div>
+          <div id="heroFallbackText">3D printed Christmas trees</div>
+        </div>
+        <img id="heroImg" src="images/christmas-trees.webp" alt="Row of 3D printed spiral Christmas trees" onerror="window.heroImageFailed&&heroImageFailed()">
+        <div class="hero-caption" id="heroCaption"></div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="section" id="shop">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">🎁 CHRISTMAS COLLECTION · ALL ITEMS 40% OFF</div>
+          <h2>Shop holiday creations.</h2>
+          <p>Limited festive batch — grab your favourites while the 40% holiday discount lasts!</p>
+        </div>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reveal" id="reviews">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">⭐ HAPPY CUSTOMERS</div>
+          <h2>What people are saying.</h2>
+          <p>Real reviews from logged-in customers. Click the stars on any product to read or leave a review.</p>
+        </div>
+      </div>
+      <div id="reviewsSummary"></div>
+      <div class="reviews-grid" id="latestReviews"></div>
+    </section>
+
+    <!-- COLOURS -->
+    <section class="section reveal" id="colours">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">❄️ MAKE IT YOURS</div>
+          <h2>Choose your colour.</h2>
+          <p>Pick an available colour on each product, or ask about extra colours in a custom order.</p>
+        </div>
+      </div>
+      <div class="colour-panel">
+        <div class="colour-status">● AVAILABLE NOW</div>
+        <div class="colour-grid">
+          <div class="colour-item"><div class="colour-circle" style="background:#f3d52c"></div> Yellow</div>
+          <div class="colour-item"><div class="colour-circle" style="background:#f28dbb"></div> Pink</div>
+          <div class="colour-item"><div class="colour-circle" style="background:#3989df"></div> Blue</div>
+          <div class="colour-item"><div class="colour-circle" style="background:white"></div> White</div>
+        </div>
+        <div class="colour-status" style="color:var(--gold)">🎄 HOLIDAY LIMITED STOCK</div>
+        <p class="notice">Yellow, Pink, Blue and White are selectable on product cards. Availability is confirmed by the seller.</p>
+        <br>
+        <div class="colour-status coming-status">OTHER COLOURS — ASK ABOUT AVAILABILITY</div>
+        <div class="colour-grid">
+          <div class="colour-item"><div class="colour-circle" style="background:#171717"></div> Black</div>
+          <div class="colour-item"><div class="colour-circle" style="background:#929292"></div> Grey</div>
+          <div class="colour-item"><div class="colour-circle" style="background:white"></div> Extra white</div>
+          <div class="colour-item"><div class="colour-circle" style="background:linear-gradient(135deg,red,orange,yellow,green,blue,purple)"></div> Exotics</div>
+        </div>
+        <p class="notice">Black, Grey, Extra white and Exotics can be requested in a custom order, but are not selectable for standard products yet.</p>
+      </div>
+    </section>
+
+    <!-- BLOG -->
+    <section class="section reveal" id="blog">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">📝 COMMUNITY BLOG</div>
+          <h2>Show off your prints.</h2>
+          <p>Customers share photos and stories of their PRINTLAB creations. Up to 5 photos per post, one post per day.</p>
+        </div>
+      </div>
+      <div class="blog-layout">
+        <div class="panel composer" id="blogComposer"></div>
+        <div class="feed" id="blogFeed"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOM ORDERS -->
+    <section class="section reveal" id="custom">
+      <div class="custom-section">
+        <div>
+          <div class="eyebrow">🎅 YOUR IDEA. OUR CREATION.</div>
+          <h2>Something custom for Christmas?</h2>
+          <p>Have a special holiday gift idea that you cannot find in our shop? We accept custom 3D printing orders.</p>
+          <div class="custom-list">
+            ✓ Custom designs &amp; ornaments<br>
+            ✓ Personalised gift names<br>
+            ✓ Custom colours<br>
+            ✓ Custom sizes<br>
+            ✓ Unique creations
+          </div>
+          <p><strong>Prices vary depending on the order (40% holiday discount applied!).</strong></p>
+        </div>
+        <form class="custom-form" id="customForm">
+          <input id="customerName" placeholder="Your name" required>
+          <input id="customerContact" placeholder="Contact information" required>
+          <input id="customIdea" placeholder="What would you like printed?" required>
+          <select id="customColour">
+            <option value="Yellow">Yellow</option>
+            <option value="Pink">Pink</option>
+            <option value="Blue">Blue</option>
+            <option value="White">White</option>
+            <option value="Other / coming soon">Other / coming soon</option>
+          </select>
+          <textarea id="customDetails" placeholder="Describe your idea, size and details..."></textarea>
+          <select id="customDelivery">
+            <option value="In-person delivery at school">In-person delivery at school</option>
+            <option value="Arrange another handover">Arrange another handover</option>
+          </select>
+          <button class="primary-button" type="submit">🎁 REQUEST A HOLIDAY QUOTE →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DELIVERY -->
+    <section class="section reveal" id="delivery">
+      <div class="eyebrow">🛷 ORDER INFORMATION</div>
+      <h2 style="font-family:'Space Grotesk';font-size:35px;margin-bottom:25px">Holiday delivery made simple.</h2>
+      <div class="delivery-card">
+        <div class="delivery-icon">🏫</div>
+        <div>
+          <h3>In-person delivery at school</h3>
+          <p>Choose in-person school handover or request another arrangement at checkout. All handovers must be agreed with the seller first.</p>
+          <p style="color:var(--green);font-weight:800">Estimated delivery: 2–3 days 🎄</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH SUPPORT -->
+    <section class="section reveal" id="support">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">🛟 TECH SUPPORT</div>
+          <h2>How can we help?</h2>
+          <p>Open a support ticket and the PRINTLAB team will reply right here, or email us directly.</p>
+        </div>
+      </div>
+      <div class="support-layout">
+        <div class="panel">
+          <h3>✉️ Contact email</h3>
+          <p class="muted" style="font-size:13px;line-height:1.7">For orders, broken prints, custom requests or anything else:</p>
+          <div class="email-box">
+            <code>printlab3d@proton.me</code>
+            <button class="ghost-button small-button" type="button" onclick="copyEmail()">Copy</button>
+            <a class="ghost-button small-button" href="mailto:printlab3d@proton.me?subject=PRINTLAB%20Support">Email</a>
+          </div>
+          <h3 style="margin-top:20px">❓ Quick answers</h3>
+          <details class="faq"><summary>How do I pay?</summary><p>Orders on this site are requests. The seller confirms availability by email and you pay at handover.</p></details>
+          <details class="faq"><summary>My print broke — what now?</summary><p>Open a ticket with the category "Broken / faulty item" and describe what happened. We'll arrange a fix or replacement.</p></details>
+          <details class="faq"><summary>How do I unlock the blog?</summary><p>Log in and complete at least one order. Once the seller marks your order as completed, you can post.</p></details>
+          <details class="faq"><summary>Can I change my order?</summary><p>Yes — open a ticket or email us before the handover date.</p></details>
+        </div>
+        <div class="panel" id="supportPanel"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section reveal" id="contact">
+      <div class="eyebrow">❄️ LET'S TALK</div>
+      <h2 style="font-family:'Space Grotesk';font-size:35px;margin-bottom:25px">Get in touch.</h2>
+      <div class="contact-card">
+        <div>
+          <h3>Questions, gift ideas or a custom request?</h3>
+          <p>Want to ask about a product, check on a Christmas order, or talk through a custom 3D print? Send PRINTLAB a message at <strong style="color:var(--gold)">printlab3d@proton.me</strong> and we'll get back to you.</p>
+          <a class="contact-email" href="mailto:printlab3d@proton.me?subject=Hello%20PRINTLAB%20-%20Christmas%20Inquiry">✉️ printlab3d@proton.me →</a>
+        </div>
+        <div style="font-size:48px" aria-hidden="true">🎄</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div class="logo">
+          <span class="logo-p-wrap">
+            <svg class="santa-hat-svg" viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 40C14 18 32 6 52 14C46 22 44 31 44 40H12Z" fill="#FF3B4E"/>
+              <path d="M28 11C37 9 46 11 52 14C48 18 46 22 45 26C39 20 33 15 28 11Z" fill="#D92638"/>
+              <circle cx="54" cy="15" r="6.5" fill="#FFFFFF"/>
+              <rect x="7" y="36" width="42" height="11" rx="5.5" fill="#FFFFFF"/>
+            </svg>P</span>RINTLAB<span class="dot">.</span>
+        </div>
+        <p style="margin-top:10px">3D printed. Made different. Merry Christmas! ❄️</p>
+        <p style="margin-top:6px">Contact: <a class="footer-email" href="mailto:printlab3d@proton.me">printlab3d@proton.me</a></p>
+      </div>
+      <div>© 2026 PRINTLAB. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="outsideCart(event)">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>🎅 Your Christmas bag</h2>
+        <button class="cart-close" onclick="toggleCart()" aria-label="Close bag">×</button>
+      </div>
+      <div id="cartItems"><p class="notice">Your bag is currently empty.</p></div>
+      <div class="cart-summary-box">
+        <div class="cart-savings"><span>🎄 40% Holiday Savings</span><span id="cartSavings">-€0.00</span></div>
+        <div id="cartCodeRow"></div>
+        <div class="cart-total"><span>Total</span><span id="cartTotal">€0.00</span></div>
+      </div>
+      <button type="button" class="gift-open" onclick="openGiftCode()">🎁 Have a gift code?</button>
+      <div class="cart-checkout">
+        <label for="orderName">Your name</label>
+        <input id="orderName" placeholder="Name">
+        <label for="orderContact">Contact information</label>
+        <input id="orderContact" placeholder="Email or phone">
+        <label for="orderNotes">Order notes</label>
+        <textarea id="orderNotes" placeholder="Gift note or anything else we should know?"></textarea>
+        <label for="orderDelivery">Delivery option</label>
+        <select id="orderDelivery" required>
+          <option value="In-person delivery at school">In-person delivery at school (2–3 days, by arrangement)</option>
+          <option value="Arrange another handover">Arrange another handover (discuss with seller)</option>
+        </select>
+        <button class="primary-button" onclick="submitOrder()">🎁 REQUEST ORDER →</button>
+        <p class="notice" id="orderLoginNote"></p>
+        <p class="notice">Your email app will open with the order addressed to the seller. Review it and press Send. This is an order request only; no payment is processed here.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERIC MODAL (login, dashboard, reviews, tickets, editors) -->
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       PRINTLAB — shop, accounts, support, reviews, blog
+       NOTE: this is a static site. All data (accounts, products, tickets,
+       reviews, posts, orders) is stored in the visitor's browser
+       (localStorage) through the DB object below. To share data between
+       all visitors, replace DB.get / DB.set with calls to a real backend.
+       ===================================================================== */
+
+    const STORE_PREFIX = "printlab_v1_";
+    const ADMIN_EMAIL = "printlab3d@proton.me";
+    // SHA-256 of the admin password (the password itself is not stored in this file)
+    const ADMIN_HASH = "ba7ddfdf2de1cd17e61fd92cf779738500776b9d3551600fee1fa4461cd729d7";
+    const MAX_POST_IMAGES = 5;
+    const MAX_POST_CHARS = 1000;
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", name: "Long Articulated Dragon", description: "Flexible articulated dragon. Choose your size and colour.", sizes: ["Small", "Medium", "Large"], prices: [8, 15, 25], image: "images/dragon.webp", stock: "low" },
+      { id: "p2", name: "Monster Energy Can Holder", description: "A custom-fit holder for your favourite drink can.", sizes: ["Standard", "Custom"], prices: [5, 9], image: "images/can-holder.webp", stock: "low" },
+      { id: "p3", name: "Infinity Cube", description: "A satisfying folding fidget cube.", sizes: ["Standard", "Large", "Multi-colour"], prices: [4, 7, 10], image: "images/infinity-cube.webp" },
+      { id: "p4", name: "Folding Katana", description: "A blunt, decorative folding collectible.", sizes: ["Mini", "Medium", "Large"], prices: [8, 15, 25], image: "images/katana.webp" },
+      { id: "p5", name: "Spiral Cone Fidget", description: "A fun spiral-shaped fidget toy.", sizes: ["Standard", "Large"], prices: [4, 8], image: "images/spiral-cone.webp" },
+      { id: "p6", name: "Bubble Wrap Fidget", description: "A reusable popping-style sensory fidget.", sizes: ["Small", "Medium", "Large"], prices: [4, 8, 12], image: "images/bubble-wrap.webp" },
+      { id: "p7", name: "Spiky Roller", description: "A rolling textured fidget accessory.", sizes: ["Small", "Medium", "Large"], prices: [4, 7, 10], image: "images/spiky-roller.webp" }
+    ];
+
+    const colours = ["Yellow", "Pink", "Blue", "White"];
+    const colourHex = { Yellow: "#f3d52c", Pink: "#f28dbb", Blue: "#3989df", White: "#ffffff" };
+    let cart = [];
+    let selections = {};
+    let toastTimeout;
+
+    /* ---------------- storage layer ---------------- */
+    const DB = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(STORE_PREFIX + key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) { return fallback; }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value));
+          return true;
+        } catch (e) {
+          showToast("⚠ Storage is full — try fewer or smaller images.");
+          return false;
+        }
+      }
+    };
+
+    /* ---------------- helpers ---------------- */
+    function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+    function esc(value) {
+      return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+    function safeSrc(src) {
+      src = String(src || "");
+      if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(src)) return src;
+      if (/^https:\/\/[^\s"'<>]+$/i.test(src)) return src;
+      if (/^[a-z0-9_\-/]+\.(webp|png|jpe?g|gif)$/i.test(src)) return src;
+      return "";
+    }
+    function fmtDate(ts) {
+      return new Date(ts).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+    function dayKey(ts) {
+      const d = new Date(ts);
+      return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+    }
+    function validEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+    function starString(rating) {
+      const r = Math.round(rating);
+      let s = "";
+      for (let i = 1; i <= 5; i++) s += i <= r ? "★" : '<span class="off">★</span>';
+      return '<span class="stars">' + s + "</span>";
+    }
+    function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    function setErr(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg || ""; }
+
+    // Pure-JS SHA-256 (works on file:// and http too)
+    function sha256(ascii) {
+      function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+      const maxWord = Math.pow(2, 32);
+      let result = "", i, j;
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      const hash = [], k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+          k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += "\x80";
+      while (ascii.length % 64 - 56) ascii += "\x00";
+      for (i = 0; i < ascii.length; i++) {
+        j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = ((asciiBitLength / maxWord) | 0);
+      words[words.length] = (asciiBitLength);
+      let H = hash.slice(0, 8);
+      for (j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = H;
+        H = H.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = H[0], e = H[4];
+          const temp1 = H[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & H[5]) ^ ((~e) & H[6])) + k[i] +
+            (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & H[1]) ^ (a & H[2]) ^ (H[1] & H[2]));
+          H = [(temp1 + temp2) | 0].concat(H);
+          H[4] = (H[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) H[i] = (H[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { const b = (H[i] >> (j * 8)) & 255; result += ((b < 16) ? 0 : "") + b.toString(16); }
+      return result;
+    }
+    function hashPass(email, password) {
+      return sha256(unescape(encodeURIComponent("printlab$v1$" + email.toLowerCase().trim() + "$" + password)));
+    }
+
+    /* ---------------- content filter ---------------- */
+    // Words blocked anywhere inside a word (after removing symbols / leetspeak)
+    const BAD_INSIDE = ["fuck", "fuk", "shit", "bitch", "cunt", "asshole", "nigger", "nigga", "faggot", "whore", "slut",
+      "dickhead", "porn", "dildo", "wanker", "retard", "hentai", "nazi", "hitler",
+      "хуй", "хуе", "хуё", "пизд", "ебат", "ебан", "ёбан", "еблан", "бляд", "блять", "мудак", "пидор", "пидр", "залуп",
+      "caralho", "fodase", "fodas", "porra", "cabrao", "paneleiro"];
+    // Words blocked only as whole words (to avoid false positives like "Dickens" or "therapist")
+    const BAD_WORDS = ["fag", "dick", "cock", "sex", "sexy", "nude", "nudes", "rape", "rapist", "kys", "twat", "prick",
+      "penis", "vagina", "boobs", "tits", "puta", "merda", "cona", "foda", "сука", "бля", "хер", "nsfw", "onlyfans"];
+    const BAD_PHRASES = ["kill yourself", "kill urself", "go die", "unalive yourself", "убей себя"];
+    const LEET = { "0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "8": "b", "@": "a", "$": "s", "!": "i", "|": "i" };
+
+    function moderate(text, opts) {
+      opts = opts || {};
+      const raw = String(text || "");
+      const lower = raw.toLowerCase();
+      const norm = lower.replace(/[0134578@$!|]/g, c => LEET[c]);
+      const tokens = norm.split(/\s+/).map(t => t.replace(/[^a-zа-яё]/g, "").replace(/(.)\1{2,}/g, "$1$1")).filter(Boolean);
+      // join "f u c k" style single letters
+      const joined = [];
+      let run = "";
+      tokens.forEach(t => { if (t.length === 1) run += t; else { if (run) joined.push(run); run = ""; joined.push(t); } });
+      if (run) joined.push(run);
+      const allTokens = tokens.concat(joined);
+      const deDup = t => t.replace(/(.)\1+/g, "$1");
+      for (const t of allTokens) {
+        for (const w of BAD_INSIDE) if (t.includes(w) || deDup(t).includes(w)) return { ok: false, reason: "Please keep it friendly — inappropriate language isn't allowed." };
+        if (BAD_WORDS.includes(t) || BAD_WORDS.includes(deDup(t))) return { ok: false, reason: "Please keep it friendly — inappropriate language isn't allowed." };
+      }
+      const spaced = norm.replace(/[^a-zа-яё]+/g, " ");
+      for (const p of BAD_PHRASES) if (spaced.includes(p)) return { ok: false, reason: "This message breaks our community rules." };
+      if (!opts.allowLinks && /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|ru|io|gg|xyz|ly|me|pt|co|tk|app|site)\b)/i.test(raw))
+        return { ok: false, reason: "Links aren't allowed here." };
+      if (!opts.allowContact) {
+        if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(raw)) return { ok: false, reason: "For your safety, don't share email addresses here." };
+        if (/(\+?\d[\d\s().-]{7,}\d)/.test(raw)) return { ok: false, reason: "For your safety, don't share phone numbers here." };
+      }
+      const letters = raw.replace(/[^A-Za-zА-Яа-яЁё]/g, "");
+      if (letters.length > 20 && letters.replace(/[^A-ZА-ЯЁ]/g, "").length / letters.length > 0.7)
+        return { ok: false, reason: "Please don't write in ALL CAPS." };
+      if (/(.)\1{9,}/.test(raw)) return { ok: false, reason: "This looks like spam." };
+      return { ok: true };
+    }
+
+    /* ---------------- data access ---------------- */
+    function getUsers() { return DB.get("users", []); }
+    function saveUsers(u) { return DB.set("users", u); }
+    function getProducts() { return DB.get("products", []); }
+    function saveProducts(p) { return DB.set("products", p); }
+    function getReviews() { return DB.get("reviews", []); }
+    function saveReviews(r) { return DB.set("reviews", r); }
+    function getTickets() { return DB.get("tickets", []); }
+    function saveTickets(t) { return DB.set("tickets", t); }
+    function getPosts() { return DB.get("posts", []); }
+    function savePosts(p) { return DB.set("posts", p); }
+    function getOrders() { return DB.get("orders", []); }
+    function saveOrders(o) { return DB.set("orders", o); }
+
+    function initData() {
+      const users = getUsers();
+      let admin = users.find(u => u.email === ADMIN_EMAIL);
+      if (!admin) {
+        users.push({ email: ADMIN_EMAIL, name: "Admin", passHash: ADMIN_HASH, role: "admin", created: Date.now() });
+      } else {
+        admin.role = "admin";
+        if (!admin.passHash) admin.passHash = ADMIN_HASH;
+      }
+      // There is only ever one Admin account
+      users.forEach(u => { if (u.email !== ADMIN_EMAIL && u.role === "admin") u.role = "op"; });
+      saveUsers(users);
+      if (!DB.get("products", null)) saveProducts(DEFAULT_PRODUCTS);
+    }
+
+    function currentUser() {
+      const email = DB.get("session", null);
+      if (!email) return null;
+      return getUsers().find(u => u.email === email) || null;
+    }
+    function isStaff(u) { return !!u && (u.role === "admin" || u.role === "op"); }
+    function purchasedIds(email) {
+      const ids = new Set();
+      getOrders().filter(o => o.email === email && o.status === "completed")
+        .forEach(o => o.items.forEach(i => ids.add(i.productId)));
+      return ids;
+    }
+    function isBuyer(u) {
+      return !!u && getOrders().some(o => o.email === u.email && o.status === "completed");
+    }
+    function roleBadge(role) {
+      if (role === "admin") return '<span class="role-badge role-admin">ADMIN</span>';
+      if (role === "op") return '<span class="role-badge role-op">OP</span>';
+      return '<span class="role-badge role-user">MEMBER</span>';
+    }
+
+    /* ---------------- toast + modal ---------------- */
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+    function openModal(html, wide) {
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBox").classList.toggle("wide", !!wide);
+      document.getElementById("modalOverlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    function confirmAction(message, onYes) {
+      window.__confirmYes = () => { closeModal(); onYes(); };
+      openModal(`
+        <h2>Are you sure?</h2>
+        <p class="sub">${esc(message)}</p>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button class="ghost-button" onclick="closeModal()">Cancel</button>
+          <button class="danger-button" onclick="__confirmYes()">Yes, continue</button>
+        </div>`);
+    }
+
+    /* ================= ACCOUNTS ================= */
+    function renderAccountArea() {
+      const area = document.getElementById("accountArea");
+      const u = currentUser();
+      if (!u) {
+        area.innerHTML = '<button class="login-button" onclick="openAuth(\'login\')">LOGIN</button>';
+      } else {
+        const initial = esc((u.name || u.email).trim().charAt(0).toUpperCase());
+        const staffDot = u.role === "admin" ? '<span class="staff-dot">ADM</span>' : u.role === "op" ? '<span class="staff-dot">OP</span>' : "";
+        area.innerHTML = `
+          <div class="account-wrap" id="accountWrap">
+            <button class="avatar" aria-label="Account menu" onclick="document.getElementById('accountWrap').classList.toggle('open')">${initial}${staffDot}</button>
+            <div class="account-menu">
+              <div class="who"><strong>${esc(u.name)} ${roleBadge(u.role)}</strong><small>${esc(u.email)}</small></div>
+              <button onclick="openDashboard('profile')">👤 Open my dashboard</button>
+              <button onclick="openDashboard('orders')">📦 My orders</button>
+              <button onclick="goTo('support')">🛟 Support tickets</button>
+              ${isStaff(u) ? '<button onclick="openDashboard(\'products\')">🛠 Manage shop</button>' : ""}
+              <button onclick="logout()">🚪 Log out</button>
+            </div>
+          </div>`;
+      }
+      const note = document.getElementById("orderLoginNote");
+      if (note) note.innerHTML = u ? "✅ Logged in — this order will be saved to your account." : "💡 Log in to track orders, leave reviews and unlock the blog.";
+      if (u) {
+        const n = document.getElementById("orderName"), c = document.getElementById("orderContact");
+        if (n && !n.value) n.value = u.name;
+        if (c && !c.value) c.value = u.email;
+      }
+    }
+    document.addEventListener("click", e => {
+      const wrap = document.getElementById("accountWrap");
+      if (wrap && !wrap.contains(e.target)) wrap.classList.remove("open");
+    });
+
+    function goTo(id) {
+      closeModal();
+      const w = document.getElementById("accountWrap"); if (w) w.classList.remove("open");
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openAuth(tab) {
+      const isLogin = tab !== "register";
+      openModal(`
+        <h2>${isLogin ? "Welcome back 🎄" : "Create an account ❄️"}</h2>
+        <p class="sub">${isLogin ? "Log in to track orders, leave reviews, open support tickets and post on the blog." : "Accounts let you track orders, review products, get support and post on the blog."}</p>
+        <div class="tabs">
+          <button class="tab ${isLogin ? "active" : ""}" onclick="openAuth('login')">Log in</button>
+          <button class="tab ${!isLogin ? "active" : ""}" onclick="openAuth('register')">Register</button>
+        </div>
+        <form class="form-grid" onsubmit="event.preventDefault(); ${isLogin ? "doLogin()" : "doRegister()"}">
+          ${isLogin ? "" : '<label for="authName">Display name</label><input id="authName" maxlength="30" placeholder="e.g. Alex" autocomplete="nickname">'}
+          <label for="authEmail">Email</label>
+          <input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email">
+          <label for="authPass">Password</label>
+          <input id="authPass" type="password" placeholder="${isLogin ? "Your password" : "At least 6 characters"}" autocomplete="${isLogin ? "current-password" : "new-password"}">
+          ${isLogin ? "" : '<label for="authPass2">Repeat password</label><input id="authPass2" type="password" autocomplete="new-password">'}
+          <div class="form-error" id="authError"></div>
+          <button class="primary-button" type="submit">${isLogin ? "🔑 LOG IN" : "🎁 CREATE ACCOUNT"}</button>
+        </form>`);
+      setTimeout(() => { const f = document.getElementById(isLogin ? "authEmail" : "authName"); if (f) f.focus(); }, 60);
+    }
+
+    function doLogin() {
+      const lock = DB.get("loginLock", { fails: 0, until: 0 });
+      if (Date.now() < lock.until) {
+        return setErr("authError", "Too many attempts. Try again in " + Math.ceil((lock.until - Date.now()) / 1000) + " s.");
+      }
+      const email = val("authEmail").toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const user = getUsers().find(u => u.email === email);
+      if (!user || user.passHash !== hashPass(email, pass)) {
+        lock.fails = (lock.fails || 0) + 1;
+        if (lock.fails >= 5) { lock.until = Date.now() + 60000; lock.fails = 0; }
+        DB.set("loginLock", lock);
+        return setErr("authError", "Wrong email or password.");
+      }
+      DB.set("loginLock", { fails: 0, until: 0 });
+      DB.set("session", email);
+      closeModal();
+      refreshAll();
+      showToast("🎄 Welcome, " + user.name + "!");
+    }
+
+    function doRegister() {
+      const name = val("authName");
+      const email = val("authEmail").toLowerCase();
+      const pass = document.getElementById("authPass").value;
+      const pass2 = document.getElementById("authPass2").value;
+      if (name.length < 2) return setErr("authError", "Please enter a display name (2+ characters).");
+      const m = moderate(name);
+      if (!m.ok) return setErr("authError", "Display name: " + m.reason);
+      if (!validEmail(email)) return setErr("authError", "Please enter a valid email.");
+      if (pass.length < 6) return setErr("authError", "Password must be at least 6 characters.");
+      if (pass !== pass2) return setErr("authError", "Passwords don't match.");
+      const users = getUsers();
+      if (users.some(u => u.email === email)) return setErr("authError", "An account with this email already exists.");
+      if (users.some(u => u.name.toLowerCase() === name.toLowerCase()) || /admin|support|printlab|moderator/i.test(name))
+        return setErr("authError", "This display name is taken or reserved.");
+      const pendingOps = DB.get("pendingOps", []);
+      const role = pendingOps.includes(email) ? "op" : "user";
+      users.push({ email, name, passHash: hashPass(email, pass), role, created: Date.now() });
+      saveUsers(users);
+      DB.set("pendingOps", pendingOps.filter(e => e !== email));
+      DB.set("session", email);
+      closeModal();
+      refreshAll();
+      showToast(role === "op" ? "✨ Account created with OP rights!" : "🎁 Account created — welcome to PRINTLAB!");
+    }
+
+    function logout() {
+      DB.set("session", null);
+      refreshAll();
+      showToast("👋 Logged out.");
+    }
+
+    /* ================= DASHBOARD (personal cabinet) ================= */
+    function openDashboard(tab) {
+      const u = currentUser();
+      if (!u) return openAuth("login");
+      const w = document.getElementById("accountWrap"); if (w) w.classList.remove("open");
+      tab = tab || "profile";
+      const staff = isStaff(u);
+      const tabs = [["profile", "👤 Profile"], ["orders", "📦 My orders"]];
+      if (staff) tabs.push(["products", "🛠 Products"], ["allorders", "🧾 All orders"], ["moderation", "🛡 Moderation"], ["codes", "🎁 Gift codes"], ["team", "⭐ Team / OP"], ["backup", "💾 Save & publish"]);
+      if (!tabs.some(t => t[0] === tab)) tab = "profile";
+      const nav = tabs.map(t => `<button class="tab ${t[0] === tab ? "active" : ""}" onclick="openDashboard('${t[0]}')">${t[1]}</button>`).join("");
+      let content = "";
+      if (tab === "profile") content = dashProfile(u);
+      if (tab === "orders") content = dashMyOrders(u);
+      if (tab === "products") content = dashProducts();
+      if (tab === "allorders") content = dashAllOrders();
+      if (tab === "moderation") content = dashModeration();
+      if (tab === "team") content = dashTeam(u);
+      if (tab === "backup") content = dashBackup();
+      if (tab === "codes") content = dashCodes();
+      openModal(`
+        <h2>My dashboard</h2>
+        <p class="sub">Signed in as <strong>${esc(u.name)}</strong> ${roleBadge(u.role)} ${isBuyer(u) ? '<span class="role-badge buyer-badge">VERIFIED BUYER</span>' : ""}</p>
+        <div class="dash"><div class="dash-nav">${nav}</div><div class="dash-content">${content}</div></div>`, true);
+    }
+
+    function dashProfile(u) {
+      const myOrders = getOrders().filter(o => o.email === u.email);
+      const myTickets = getTickets().filter(t => t.email === u.email);
+      const myPosts = getPosts().filter(p => p.email === u.email);
+      return `
+        <div class="stat-row">
+          <div class="stat"><strong>${myOrders.length}</strong><span>Orders</span></div>
+          <div class="stat"><strong>${myTickets.length}</strong><span>Support tickets</span></div>
+          <div class="stat"><strong>${myPosts.length}</strong><span>Blog posts</span></div>
+        </div>
+        <h3>Profile</h3>
+        <form class="form-grid" onsubmit="event.preventDefault(); saveProfile()">
+          <label for="profName">Display name</label>
+          <input id="profName" maxlength="30" value="${esc(u.name)}" ${u.role === "admin" ? "" : ""}>
+          <label>Email</label>
+          <input value="${esc(u.email)}" disabled>
+          <div class="form-error" id="profError"></div>
+          <button class="ghost-button" type="submit">Save name</button>
+        </form>
+        <h3 style="margin-top:22px">Change password</h3>
+        <form class="form-grid" onsubmit="event.preventDefault(); changePassword()">
+          <input id="pwOld" type="password" placeholder="Current password" autocomplete="current-password">
+          <input id="pwNew" type="password" placeholder="New password (6+ characters)" autocomplete="new-password">
+          <div class="form-error" id="pwError"></div>
+          <button class="ghost-button" type="submit">Update password</button>
+        </form>
+        <p class="hint" style="margin-top:14px">${isBuyer(u) || isStaff(u) ? "✅ Blog posting is unlocked for your account." : "🔒 Blog posting unlocks after your first completed order."}</p>`;
+    }
+    function saveProfile() {
+      const name = val("profName");
+      if (name.length < 2) return setErr("profError", "Name must be at least 2 characters.");
+      const m = moderate(name); if (!m.ok) return setErr("profError", m.reason);
+      const users = getUsers();
+      const me = users.find(x => x.email === DB.get("session"));
+      if (me.role !== "admin" && /admin|support|printlab|moderator/i.test(name)) return setErr("profError", "This name is reserved.");
+      if (users.some(x => x !== me && x.name.toLowerCase() === name.toLowerCase())) return setErr("profError", "This name is taken.");
+      me.name = name; saveUsers(users);
+      renderAccountArea(); showToast("✅ Name updated."); openDashboard("profile");
+    }
+    function changePassword() {
+      const users = getUsers();
+      const me = users.find(x => x.email === DB.get("session"));
+      if (me.passHash !== hashPass(me.email, document.getElementById("pwOld").value)) return setErr("pwError", "Current password is wrong.");
+      const np = document.getElementById("pwNew").value;
+      if (np.length < 6) return setErr("pwError", "New password must be at least 6 characters.");
+      me.passHash = hashPass(me.email, np); saveUsers(users);
+      showToast("🔒 Password updated."); openDashboard("profile");
+    }
+
+    function orderRow(o, staffView) {
+      const items = o.items.map(i => `${esc(i.name)} (${esc(i.size)}, ${esc(i.colour)})`).join(", ");
+      return `
+        <div class="list-row">
+          <div style="min-width:0;flex:1">
+            <strong>€${o.total.toFixed(2)}</strong> · <span class="status status-${o.status}">${o.status.toUpperCase()}</span>
+            <small>${items}</small>
+            <small>${fmtDate(o.date)}${staffView ? " · " + esc(o.name) + " · " + esc(o.email) + " · " + esc(o.delivery) : ""}</small>
+          </div>
+          ${staffView ? `<div class="actions">
+            ${o.status !== "completed" ? `<button class="ghost-button small-button" onclick="setOrderStatus('${o.id}','completed')">✅ Mark completed</button>` : ""}
+            ${o.status === "pending" ? `<button class="danger-button small-button" onclick="setOrderStatus('${o.id}','cancelled')">Cancel</button>` : ""}
+          </div>` : ""}
+        </div>`;
+    }
+    function dashMyOrders(u) {
+      const orders = getOrders().filter(o => o.email === u.email).sort((a, b) => b.date - a.date);
+      return `<h3>My orders</h3>
+        <p class="hint" style="margin-bottom:12px">Orders become "completed" once the seller confirms the handover. Completed orders unlock the blog and add a Verified buyer badge to your reviews.</p>
+        ${orders.length ? orders.map(o => orderRow(o, false)).join("") : '<div class="empty-state">No orders yet. Add something to your bag and press Request order while logged in.</div>'}`;
+    }
+    function dashAllOrders() {
+      const orders = getOrders().sort((a, b) => b.date - a.date);
+      return `<h3>All orders</h3>
+        <p class="hint" style="margin-bottom:12px">Mark an order as completed after the handover — that makes the customer a verified buyer.</p>
+        ${orders.length ? orders.map(o => orderRow(o, true)).join("") : '<div class="empty-state">No orders yet.</div>'}`;
+    }
+    function setOrderStatus(id, status) {
+      if (!isStaff(currentUser())) return;
+      const orders = getOrders();
+      const o = orders.find(x => x.id === id); if (!o) return;
+      o.status = status; saveOrders(orders);
+      showToast(status === "completed" ? "✅ Order completed — customer is now a verified buyer." : "Order cancelled.");
+      refreshAll(); openDashboard("allorders");
+    }
+
+    /* ---- staff: products (unlimited slots) ---- */
+    function dashProducts() {
+      const products = getProducts();
+      return `<h3>Products (${products.length})</h3>
+        <button class="primary-button" style="margin-bottom:14px" onclick="openProductEditor()">➕ ADD NEW PRODUCT</button>
+        ${products.map(p => `
+          <div class="list-row">
+            <div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1">
+              <img class="mini-thumb" src="${esc(safeSrc(p.image) || placeholderFor(p.name))}" alt="" onerror="this.onerror=null;this.src='${placeholderFor(p.name)}'">
+              <div style="min-width:0"><strong>${esc(p.name)}</strong> ${stockBadge(p)}<small>${p.sizes.map((s, i) => esc(s) + " €" + Number(p.prices[i]).toFixed(2)).join(" · ")}</small></div>
+            </div>
+            <div class="actions">
+              <button class="ghost-button small-button" onclick="openProductEditor('${p.id}')">✎ Edit</button>
+              <button class="danger-button small-button" onclick="deleteProduct('${p.id}')">🗑 Delete</button>
+            </div>
+          </div>`).join("") || '<div class="empty-state">No products yet.</div>'}`;
+    }
+    let editorImage = "";
+    function openProductEditor(id) {
+      if (!isStaff(currentUser())) return showToast("Only Admin or OP accounts can edit listings.");
+      const p = id ? getProducts().find(x => x.id === id) : null;
+      editorImage = p ? p.image : "";
+      const rows = p ? p.sizes.map((s, i) => sizeRowHtml(s, p.prices[i])).join("") : sizeRowHtml("Standard", "");
+      openModal(`
+        <h2>${p ? "Edit product" : "Add a new product"}</h2>
+        <p class="sub">Add as many products and sizes as you like — there's no limit. Enter the actual (sale) price; the "was" price is calculated automatically.</p>
+        <form class="form-grid" onsubmit="event.preventDefault(); saveProduct('${p ? p.id : ""}')">
+          <label for="peName">Product name</label>
+          <input id="peName" maxlength="60" value="${p ? esc(p.name) : ""}" placeholder="e.g. Mini Reindeer Ornament">
+          <label for="peDesc">Short description</label>
+          <textarea id="peDesc" maxlength="200" style="min-height:70px">${p ? esc(p.description) : ""}</textarea>
+          <label>Photo</label>
+          <img class="img-preview" id="pePreview" src="${esc(safeSrc(editorImage))}" alt="" style="${safeSrc(editorImage) ? "" : "display:none"}">
+          <label class="image-picker">📷 Upload a photo<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="productImagePicked(this)"></label>
+          <input id="peUrl" placeholder="…or paste an image URL / path (https://… or images/name.webp)" value="${p && !String(p.image).startsWith("data:") ? esc(p.image) : ""}" oninput="productUrlTyped(this.value)">
+          <label>Sizes &amp; prices (€)</label>
+          <div id="sizeRows" class="form-grid">${rows}</div>
+          <button type="button" class="ghost-button" onclick="addSizeRow()">➕ Add another size</button>
+          <label>Stock badge</label>
+          <div class="stock-picker">
+            ${[["in", "s-in", "🎄 In Stock"], ["low", "s-low", "⚠ Low Stock"], ["out", "s-out", "✕ Out of Stock"]].map(o =>
+              `<label><input type="radio" name="peStock" value="${o[0]}" ${(p ? stockOf(p) : "in") === o[0] ? "checked" : ""}><span class="${o[1]}">${o[2]}</span></label>`).join("")}
+          </div>
+          <p class="hint">"Out of Stock" keeps the product visible but disables "Add to bag".</p>
+          <div class="form-error" id="peError"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary-button" type="submit">💾 SAVE PRODUCT</button>
+            <button class="ghost-button" type="button" onclick="openDashboard('products')">Back to list</button>
+          </div>
+        </form>`);
+    }
+    function sizeRowHtml(name, price) {
+      return `<div class="size-row">
+        <input class="sr-name" maxlength="30" placeholder="Size name" value="${esc(name)}">
+        <input class="sr-price" type="number" min="0" step="0.01" placeholder="Price" value="${price === "" ? "" : esc(price)}">
+        <button type="button" onclick="this.parentElement.remove()" aria-label="Remove size">×</button>
+      </div>`;
+    }
+    function addSizeRow() { document.getElementById("sizeRows").insertAdjacentHTML("beforeend", sizeRowHtml("", "")); }
+    function productImagePicked(input) {
+      const file = input.files[0]; if (!file) return;
+      compressImage(file, 900, 0.8).then(data => {
+        editorImage = data;
+        const pv = document.getElementById("pePreview"); pv.src = data; pv.style.display = "";
+        document.getElementById("peUrl").value = "";
+      }).catch(err => setErr("peError", err));
+    }
+    function productUrlTyped(v) {
+      v = v.trim();
+      const pv = document.getElementById("pePreview");
+      if (safeSrc(v)) { editorImage = v; pv.src = v; pv.style.display = ""; }
+    }
+    function saveProduct(id) {
+      if (!isStaff(currentUser())) return;
+      const name = val("peName"), description = val("peDesc");
+      if (name.length < 2) return setErr("peError", "Please enter a product name.");
+      const sizes = [], prices = [];
+      let bad = false;
+      document.querySelectorAll("#sizeRows .size-row").forEach(r => {
+        const n = r.querySelector(".sr-name").value.trim();
+        const pr = parseFloat(r.querySelector(".sr-price").value);
+        if (!n && isNaN(pr)) return;
+        if (!n || isNaN(pr) || pr < 0) bad = true;
+        sizes.push(n); prices.push(Math.round(pr * 100) / 100);
+      });
+      if (bad) return setErr("peError", "Each size needs a name and a valid price.");
+      if (!sizes.length) return setErr("peError", "Add at least one size with a price.");
+      const image = safeSrc(editorImage) ? editorImage : "";
+      const stock = (document.querySelector('input[name="peStock"]:checked') || {}).value || "in";
+      const products = getProducts();
+      if (id) {
+        const p = products.find(x => x.id === id);
+        Object.assign(p, { name, description, sizes, prices, image: image || p.image, stock });
+        delete p.low;
+      } else {
+        products.push({ id: "p" + uid(), name, description, sizes, prices, image, stock });
+      }
+      if (!saveProducts(products)) return setErr("peError", "Could not save — the photo may be too large.");
+      renderProducts(); renderReviewsSection();
+      showToast(id ? "✅ Product updated." : "🎁 New product added to the shop!");
+      openDashboard("products");
+    }
+    function deleteProduct(id) {
+      if (!isStaff(currentUser())) return;
+      const p = getProducts().find(x => x.id === id); if (!p) return;
+      confirmAction(`Delete "${p.name}" from the shop? Its reviews will stay in the archive.`, () => {
+        saveProducts(getProducts().filter(x => x.id !== id));
+        cart = cart.filter(i => i.productId !== id); updateCart();
+        renderProducts(); renderReviewsSection(); showToast("🗑 Product deleted.");
+        openDashboard("products");
+      });
+    }
+
+    /* ---- staff: moderation ---- */
+    function dashModeration() {
+      const posts = getPosts().filter(p => (p.reports || []).length).sort((a, b) => b.reports.length - a.reports.length);
+      const reviews = getReviews().sort((a, b) => b.date - a.date);
+      const products = getProducts();
+      return `<h3>Reported blog posts</h3>
+        ${posts.length ? posts.map(p => `
+          <div class="list-row">
+            <div style="min-width:0;flex:1"><strong>${esc(p.name)}</strong> · 🚩 ${p.reports.length} report(s)${p.reports.length >= 3 ? " · <span class='status status-cancelled'>HIDDEN</span>" : ""}
+              <small>${esc(p.text.slice(0, 140))}${p.text.length > 140 ? "…" : ""}</small></div>
+            <div class="actions">
+              <button class="ghost-button small-button" onclick="clearReports('${p.id}')">Keep &amp; clear reports</button>
+              <button class="danger-button small-button" onclick="deletePost('${p.id}', true)">Delete post</button>
+            </div>
+          </div>`).join("") : '<div class="empty-state">No reported posts 🎉</div>'}
+        <h3 style="margin-top:22px">All reviews (${reviews.length})</h3>
+        ${reviews.length ? reviews.map(r => {
+          const prod = products.find(p => p.id === r.productId);
+          return `<div class="list-row">
+            <div style="min-width:0;flex:1">${starString(r.rating)} <strong>${esc(r.name)}</strong> on ${esc(prod ? prod.name : r.productName || "deleted product")}
+              <small>${esc(r.text)}</small></div>
+            <div class="actions"><button class="danger-button small-button" onclick="deleteReview('${r.id}', true)">Delete</button></div>
+          </div>`;
+        }).join("") : '<div class="empty-state">No reviews yet.</div>'}`;
+    }
+    function clearReports(id) {
+      const posts = getPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.reports = []; savePosts(posts); renderBlog(); openDashboard("moderation");
+    }
+
+    /* ---- staff: team / OP ---- */
+    function dashTeam(me) {
+      const users = getUsers();
+      const staff = users.filter(u => u.role === "admin" || u.role === "op");
+      const pending = DB.get("pendingOps", []);
+      return `<h3>Give OP rights</h3>
+        <p class="hint" style="margin-bottom:12px">OP accounts have the same rights as Admin: they reply as Support, add / edit / delete listings, confirm orders, moderate content and manage the team. If the email has no account yet, it will get OP as soon as it registers.</p>
+        <form class="form-grid" onsubmit="event.preventDefault(); grantOp()">
+          <input id="opEmail" type="email" placeholder="Enter the account's email">
+          <div class="form-error" id="opError"></div>
+          <button class="primary-button" type="submit">⭐ MAKE OP</button>
+        </form>
+        <h3 style="margin-top:22px">Team</h3>
+        ${staff.map(u => `<div class="list-row">
+            <div><strong>${esc(u.name)}</strong> ${roleBadge(u.role)}<small>${esc(u.email)}</small></div>
+            ${u.role === "op" ? `<div class="actions"><button class="danger-button small-button" onclick="revokeOp('${esc(u.email)}')">Remove OP</button></div>` : ""}
+          </div>`).join("")}
+        ${pending.map(e => `<div class="list-row">
+            <div><strong>${esc(e)}</strong> <span class="role-badge role-op">OP · WAITING FOR SIGN-UP</span></div>
+            <div class="actions"><button class="danger-button small-button" onclick="revokeOp('${esc(e)}')">Cancel</button></div>
+          </div>`).join("")}`;
+    }
+    function grantOp() {
+      if (!isStaff(currentUser())) return;
+      const email = val("opEmail").toLowerCase();
+      if (!validEmail(email)) return setErr("opError", "Please enter a valid email.");
+      const users = getUsers();
+      const u = users.find(x => x.email === email);
+      if (u) {
+        if (u.role === "admin") return setErr("opError", "This is the Admin account.");
+        if (u.role === "op") return setErr("opError", "This account is already OP.");
+        u.role = "op"; saveUsers(users);
+        showToast("⭐ " + u.name + " is now OP.");
+      } else {
+        const pending = DB.get("pendingOps", []);
+        if (!pending.includes(email)) pending.push(email);
+        DB.set("pendingOps", pending);
+        showToast("⭐ OP will be given when " + email + " registers.");
+      }
+      openDashboard("team");
+    }
+    function revokeOp(email) {
+      if (!isStaff(currentUser())) return;
+      if (email === ADMIN_EMAIL) return;
+      const users = getUsers();
+      const u = users.find(x => x.email === email);
+      if (u && u.role === "op") { u.role = "user"; saveUsers(users); }
+      DB.set("pendingOps", DB.get("pendingOps", []).filter(e => e !== email));
+      if (email === DB.get("session")) { refreshAll(); closeModal(); showToast("Your OP rights were removed."); return; }
+      showToast("OP rights removed."); openDashboard("team");
+    }
+
+    /* ================= SHOP ================= */
+    function getBeforePrice(actualPrice) { return Number((actualPrice / 0.6).toFixed(2)); }
+    // Stock badge: "in" | "low" | "out" (older saves used low: true)
+    function stockOf(p) { return p.stock || (p.low ? "low" : "in"); }
+    function stockBadge(p) {
+      const s = stockOf(p);
+      if (s === "out") return '<span class="stock out">✕ OUT OF STOCK</span>';
+      if (s === "low") return '<span class="stock low">⚠ LOW HOLIDAY STOCK</span>';
+      return '<span class="stock">🎄 IN STOCK</span>';
+    }
+    function placeholderFor(name) {
+      return "https://placehold.co/400x300/1d2522/ffd166?text=" + encodeURIComponent(name).replace(/'/g, "%27");
+    }
+    function productRating(id) {
+      const rs = getReviews().filter(r => r.productId === id);
+      if (!rs.length) return { avg: 0, count: 0 };
+      return { avg: rs.reduce((s, r) => s + r.rating, 0) / rs.length, count: rs.length };
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+      const u = currentUser();
+      const staff = isStaff(u);
+      const products = getProducts();
+      let html = products.map(product => {
+        const selectedColour = selections[product.id] || "Yellow";
+        const initialActual = Number(product.prices[0]);
+        const initialBefore = getBeforePrice(initialActual);
+        const rating = productRating(product.id);
+        const img = safeSrc(product.image) || placeholderFor(product.name);
+        return `
+          <article class="product-card ${stockOf(product) === "out" ? "sold-out" : ""}">
+            ${staff ? `<div class="staff-tools"><button onclick="openProductEditor('${product.id}')">✎ EDIT</button><button class="del" onclick="deleteProduct('${product.id}')">🗑</button></div>` : ""}
+            <div class="discount-ribbon">-40% OFF</div>
+            <div class="product-image">
+              <img src="${esc(img)}" alt="${esc(product.name)}" loading="lazy" onerror="this.onerror=null;this.src='${placeholderFor(product.name)}'">
+            </div>
+            <div class="product-info">
+              ${stockBadge(product)}
+              <h3>${esc(product.name)}</h3>
+              <button type="button" class="rating-link" onclick="openReviews('${product.id}')">
+                ${rating.count ? starString(rating.avg) + ` ${rating.avg.toFixed(1)} <span>(${rating.count} review${rating.count > 1 ? "s" : ""})</span>` : '<span>☆ No reviews yet — be the first</span>'}
+              </button>
+              <p>${esc(product.description)}</p>
+              <div class="price-row" id="price-display-${product.id}">
+                <span class="price-now">€${initialActual.toFixed(2)}</span>
+                <span class="price-before">€${initialBefore.toFixed(2)}</span>
+                <span class="price-save-tag">SAVE 40%</span>
+              </div>
+              <label class="color-name">Choose colour: <span id="colour-${product.id}">${selectedColour}</span></label>
+              <div class="color-options">
+                ${colours.map(colour => `
+                  <button type="button" class="color-dot ${selectedColour === colour ? "selected" : ""}" style="background:${colourHex[colour]}" aria-label="${colour}" title="${colour}" onclick="chooseColour('${product.id}','${colour}',this)"></button>
+                `).join("")}
+              </div>
+              <select id="size-${product.id}" onchange="updateProductPrice('${product.id}')">
+                ${product.sizes.map((size, index) => {
+                  const act = Number(product.prices[index]);
+                  return `<option value="${index}">${esc(size)} — €${act.toFixed(2)} (was €${getBeforePrice(act).toFixed(2)})</option>`;
+                }).join("")}
+              </select>
+              <br>
+              ${stockOf(product) === "out"
+                ? '<button type="button" class="add-button" disabled>✕ OUT OF STOCK</button>'
+                : `<button type="button" class="add-button" onclick="addToCart('${product.id}')">🎁 ADD TO BAG +</button>`}
+            </div>
+          </article>`;
+      }).join("");
+      // Unlimited slots: staff always get an empty "add" slot at the end
+      if (staff) html += `<button type="button" class="add-slot" onclick="openProductEditor()"><span class="plus">＋</span>ADD NEW PRODUCT<span class="hint">Unlimited slots</span></button>`;
+      if (!products.length && !staff) html = '<div class="empty-state" style="grid-column:1/-1">New products are coming soon 🎄</div>';
+      container.innerHTML = html;
+      observeElements();
+    }
+
+    function updateProductPrice(id) {
+      const product = getProducts().find(p => p.id === id);
+      const sizeIndex = Number(document.getElementById("size-" + id).value);
+      const actual = Number(product.prices[sizeIndex]);
+      const display = document.getElementById("price-display-" + id);
+      if (display) display.innerHTML = `
+        <span class="price-now">€${actual.toFixed(2)}</span>
+        <span class="price-before">€${getBeforePrice(actual).toFixed(2)}</span>
+        <span class="price-save-tag">SAVE 40%</span>`;
+    }
+    function chooseColour(id, colour, button) {
+      selections[id] = colour;
+      const card = button.closest(".product-card");
+      card.querySelectorAll(".color-dot").forEach(dot => dot.classList.remove("selected"));
+      button.classList.add("selected");
+      document.getElementById("colour-" + id).textContent = colour;
+    }
+    function addToCart(id) {
+      const product = getProducts().find(p => p.id === id);
+      if (!product || stockOf(product) === "out") return showToast("✕ Sorry, this item is out of stock.");
+      const sizeIndex = Number(document.getElementById("size-" + id).value);
+      const size = product.sizes[sizeIndex];
+      const colour = selections[id] || "Yellow";
+      const price = Number(product.prices[sizeIndex]);
+      cart.push({ id: uid(), productId: id, name: product.name, size, colour, price, beforePrice: getBeforePrice(price) });
+      updateCart();
+      showToast(`🎄 ${product.name} (${size}) added to your bag!`);
+    }
+    function updateCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="notice">Your bag is currently empty.</p>';
+      } else {
+        container.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div>
+              <strong>${esc(item.name)}</strong>
+              <small>${esc(item.size)} · ${esc(item.colour)}</small>
+              <div class="cart-item-prices">
+                <span class="cart-item-now">€${item.price.toFixed(2)}</span>
+                <span class="cart-item-before">€${item.beforePrice.toFixed(2)}</span>
+              </div>
+            </div>
+            <button type="button" class="remove" onclick="removeItem('${item.id}')">Remove</button>
+          </div>`).join("");
+      }
+      const total = cart.reduce((s, i) => s + i.price, 0);
+      const totalBefore = cart.reduce((s, i) => s + i.beforePrice, 0);
+      document.getElementById("cartSavings").textContent = "-€" + Math.max(0, totalBefore - total).toFixed(2);
+      const a = appliedCode();
+      const discount = a ? computeDiscount(cart, a.code) : 0;
+      document.getElementById("cartCodeRow").innerHTML = a
+        ? `<div class="cart-code"><span>🎁 ${esc(a.text)} — ${esc(describeCode(a.code))}</span><span>-€${discount.toFixed(2)} <button type="button" onclick="removeGiftCode()">✕</button></span></div>`
+        : "";
+      const final = Math.max(0, total - discount);
+      document.getElementById("cartTotal").textContent = final === 0 && cart.length ? "FREE 🎁" : "€" + final.toFixed(2);
+    }
+    function removeItem(id) { cart = cart.filter(i => i.id !== id); updateCart(); }
+    function toggleCart() { document.getElementById("cartOverlay").classList.toggle("open"); }
+    function outsideCart(event) { if (event.target.id === "cartOverlay") toggleCart(); }
+
+    function submitOrder() {
+      if (cart.length === 0) return showToast("🎁 Please add something to your bag first.");
+      const name = val("orderName"), contact = val("orderContact"), notes = val("orderNotes");
+      const delivery = document.getElementById("orderDelivery").value;
+      if (!name || !contact) return showToast("❄️ Please enter your name and contact information.");
+      const subtotal = cart.reduce((s, i) => s + i.price, 0);
+      const u = currentUser();
+      let codeLine = "", discount = 0, usedCode = null;
+      const pending = DB.get("appliedCode", "");
+      if (pending) {
+        const r = checkCode(pending, u);
+        if (!r.ok) { DB.set("appliedCode", ""); updateCart(); return showToast("🎁 " + r.reason + " The code was removed."); }
+        usedCode = r.code;
+        discount = computeDiscount(cart, usedCode);
+        codeLine = "Gift code: " + normCode(pending) + " (" + describeCode(usedCode) + ") -€" + discount.toFixed(2);
+      }
+      const total = Math.max(0, Math.round((subtotal - discount) * 100) / 100);
+      let ref = "";
+      if (u) {
+        const orders = getOrders();
+        const order = { id: "o" + uid(), email: u.email, name, contact, notes, delivery, total, subtotal, discount, code: usedCode ? normCode(pending) : "", date: Date.now(), status: "pending",
+          items: cart.map(i => ({ productId: i.productId, name: i.name, size: i.size, colour: i.colour, price: i.price })) };
+        orders.push(order); saveOrders(orders);
+        ref = order.id.toUpperCase();
+      }
+      const orderText = [
+        "NEW CHRISTMAS ORDER REQUEST (40% OFF SALE)",
+        ref ? "Order ref: " + ref + " (account: " + u.email + ")" : "Guest order (no account)",
+        "Name: " + name,
+        "Contact: " + contact,
+        "",
+        ...cart.map(i => `${i.name} | ${i.size} | ${i.colour} | €${i.price.toFixed(2)} (was €${i.beforePrice.toFixed(2)})`),
+        "",
+        ...(codeLine ? ["Subtotal: €" + subtotal.toFixed(2), codeLine] : []),
+        "Total: " + (total === 0 ? "FREE (€0.00)" : "€" + total.toFixed(2)),
+        "Delivery option: " + delivery,
+        "Notes: " + (notes || "None"),
+        "",
+        "Please confirm availability and handover arrangements."
+      ].join("\n");
+      if (usedCode) {
+        const codes = getCodes(); const c = codes.find(x => x.id === usedCode.id);
+        if (c) { c.uses = (c.uses || []).concat(u ? u.email : "guest-" + uid()); saveCodes(codes); }
+        DB.set("appliedCode", "");
+      }
+      if (u) { cart = []; updateCart(); document.getElementById("cartOverlay").classList.remove("open"); showToast("📦 Order saved to your account — now press Send in your email app."); }
+      window.location.href = "mailto:" + ADMIN_EMAIL + "?subject=" + encodeURIComponent("PRINTLAB Christmas order request from " + name) + "&body=" + encodeURIComponent(orderText);
+    }
+
+    document.getElementById("customForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const details = [
+        "CUSTOM CHRISTMAS ORDER REQUEST",
+        "Name: " + val("customerName"),
+        "Contact: " + val("customerContact"),
+        "Idea: " + val("customIdea"),
+        "Colour: " + document.getElementById("customColour").value,
+        "Delivery option: " + document.getElementById("customDelivery").value,
+        "Details: " + (val("customDetails") || "None"),
+        "Price: To be quoted (40% holiday discount)"
+      ].join("\n");
+      window.location.href = "mailto:" + ADMIN_EMAIL + "?subject=" + encodeURIComponent("PRINTLAB custom Christmas order request") + "&body=" + encodeURIComponent(details);
+    });
+
+    /* ================= REVIEWS ================= */
+    let reviewStars = 0;
+    function openReviews(productId) {
+      const product = getProducts().find(p => p.id === productId);
+      if (!product) return;
+      const u = currentUser();
+      const reviews = getReviews().filter(r => r.productId === productId).sort((a, b) => b.date - a.date);
+      const rating = productRating(productId);
+      const mine = u ? reviews.find(r => r.email === u.email) : null;
+      reviewStars = mine ? mine.rating : 0;
+      let form;
+      if (!u) form = `<div class="empty-state">🔑 <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:var(--gold);font-weight:800">Log in</a> to leave a review.</div>`;
+      else form = `
+        <h3 style="font-family:'Space Grotesk';margin-bottom:8px">${mine ? "Update your review" : "Write a review"}</h3>
+        <form class="form-grid" onsubmit="event.preventDefault(); submitReview('${productId}')">
+          <div class="star-picker" id="starPicker">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" onclick="pickStar(${n})" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`).join("")}</div>
+          <textarea id="reviewText" maxlength="500" placeholder="What did you like? How's the quality?">${mine ? esc(mine.text) : ""}</textarea>
+          <div class="form-error" id="reviewError"></div>
+          <button class="primary-button" type="submit">⭐ ${mine ? "UPDATE REVIEW" : "POST REVIEW"}</button>
+        </form>`;
+      openModal(`
+        <h2>${esc(product.name)}</h2>
+        <p class="sub">${rating.count ? starString(rating.avg) + ` <strong>${rating.avg.toFixed(1)}</strong> out of 5 · ${rating.count} review${rating.count > 1 ? "s" : ""}` : "No reviews yet."}</p>
+        <div class="review-list">${reviews.length ? reviews.map(r => reviewCardHtml(r, u, false)).join("") : '<div class="empty-state">Be the first to review this product ✨</div>'}</div>
+        ${form}`);
+      paintStars();
+    }
+    function pickStar(n) { reviewStars = n; paintStars(); }
+    function paintStars() {
+      document.querySelectorAll("#starPicker button").forEach(b => b.classList.toggle("on", Number(b.dataset.n) <= reviewStars));
+    }
+    function reviewCardHtml(r, u, showProduct) {
+      const canDelete = u && (u.email === r.email || isStaff(u));
+      const prod = showProduct ? getProducts().find(p => p.id === r.productId) : null;
+      return `<div class="review-card">
+        <div class="meta"><span>${starString(r.rating)}</span><span class="muted">${fmtDate(r.date)}</span></div>
+        ${showProduct ? `<span class="product-tag">${esc(prod ? prod.name : r.productName || "")}</span>` : ""}
+        <p>${esc(r.text)}</p>
+        <div class="meta"><strong>${esc(r.name)} ${r.verified ? '<span class="role-badge buyer-badge">✓ VERIFIED BUYER</span>' : ""}</strong>
+          ${canDelete ? `<button class="danger-button small-button" onclick="deleteReview('${r.id}')">Delete</button>` : ""}</div>
+      </div>`;
+    }
+    function submitReview(productId) {
+      const u = currentUser(); if (!u) return openAuth("login");
+      const text = val("reviewText");
+      if (!reviewStars) return setErr("reviewError", "Please choose a star rating.");
+      if (text.length < 5) return setErr("reviewError", "Please write at least a few words.");
+      const m = moderate(text); if (!m.ok) return setErr("reviewError", m.reason);
+      const product = getProducts().find(p => p.id === productId);
+      const reviews = getReviews().filter(r => !(r.productId === productId && r.email === u.email));
+      reviews.push({ id: "r" + uid(), productId, productName: product ? product.name : "", email: u.email, name: u.name,
+        rating: reviewStars, text, date: Date.now(), verified: purchasedIds(u.email).has(productId) });
+      saveReviews(reviews);
+      renderProducts(); renderReviewsSection();
+      showToast("⭐ Thanks for your review!");
+      openReviews(productId);
+    }
+    function deleteReview(id, fromDash) {
+      const u = currentUser();
+      const r = getReviews().find(x => x.id === id);
+      if (!r || !u || !(u.email === r.email || isStaff(u))) return;
+      confirmAction("Delete this review?", () => {
+        saveReviews(getReviews().filter(x => x.id !== id));
+        renderProducts(); renderReviewsSection(); showToast("Review deleted.");
+        if (fromDash) openDashboard("moderation"); else openReviews(r.productId);
+      });
+    }
+    function renderReviewsSection() {
+      const reviews = getReviews().sort((a, b) => b.date - a.date);
+      const u = currentUser();
+      const summary = document.getElementById("reviewsSummary");
+      if (reviews.length) {
+        const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+        const verified = reviews.filter(r => r.verified).length;
+        summary.innerHTML = `<div class="reviews-summary">
+          <div class="big-rating">${avg.toFixed(1)}</div>
+          <div>${starString(avg)}<p class="muted" style="font-size:13px;margin-top:6px">${reviews.length} review${reviews.length > 1 ? "s" : ""} · ${verified} from verified buyers</p></div>
+        </div>`;
+      } else summary.innerHTML = "";
+      document.getElementById("latestReviews").innerHTML = reviews.length
+        ? reviews.slice(0, 6).map(r => reviewCardHtml(r, u, true)).join("")
+        : '<div class="empty-state" style="grid-column:1/-1">No reviews yet — log in and click the stars on any product to write the first one ⭐</div>';
+    }
+
+    /* ================= TECH SUPPORT ================= */
+    let ticketFilter = "open";
+    function renderSupport() {
+      const panel = document.getElementById("supportPanel");
+      const u = currentUser();
+      if (!u) {
+        panel.innerHTML = `<h3>🎫 Support tickets</h3>
+          <p class="muted" style="font-size:13px;line-height:1.7;margin-bottom:16px">Log in to open a ticket. You'll see the team's replies here and can keep the conversation going.</p>
+          <button class="primary-button" onclick="openAuth('login')">🔑 LOG IN TO GET SUPPORT</button>`;
+        return;
+      }
+      if (isStaff(u)) {
+        const all = getTickets().sort((a, b) => b.updated - a.updated);
+        const counts = { open: 0, answered: 0, closed: 0 };
+        all.forEach(t => counts[t.status]++);
+        const list = all.filter(t => ticketFilter === "all" || t.status === ticketFilter);
+        panel.innerHTML = `<h3>🛟 Support inbox <span class="role-badge support-badge">STAFF</span></h3>
+          <p class="hint" style="margin-bottom:12px">Only Admin and OP accounts can reply as PRINTLAB Support.</p>
+          <div class="filter-row">${["open", "answered", "closed", "all"].map(f =>
+            `<button class="tab ${ticketFilter === f ? "active" : ""}" onclick="ticketFilter='${f}';renderSupport()">${f[0].toUpperCase() + f.slice(1)}${f !== "all" ? " (" + counts[f] + ")" : ""}</button>`).join("")}</div>
+          ${list.length ? list.map(t => ticketRowHtml(t, true)).join("") : '<div class="empty-state">No tickets here 🎉</div>'}`;
+        return;
+      }
+      const mine = getTickets().filter(t => t.email === u.email).sort((a, b) => b.updated - a.updated);
+      panel.innerHTML = `<h3>🎫 Open a ticket</h3>
+        <form class="form-grid" onsubmit="event.preventDefault(); createTicket()">
+          <select id="tCat">
+            <option>Order question</option>
+            <option>Broken / faulty item</option>
+            <option>Custom order</option>
+            <option>Account &amp; login</option>
+            <option>Website problem</option>
+            <option>Other</option>
+          </select>
+          <input id="tSubject" maxlength="80" placeholder="Subject">
+          <textarea id="tMessage" maxlength="1500" placeholder="Describe the problem — the more detail, the faster we can help."></textarea>
+          <div class="form-error" id="tError"></div>
+          <button class="primary-button" type="submit">🛟 SEND TICKET</button>
+        </form>
+        <h3 style="margin-top:22px">Your tickets</h3>
+        ${mine.length ? mine.map(t => ticketRowHtml(t, false)).join("") : '<div class="empty-state">You have no tickets yet.</div>'}`;
+    }
+    function ticketRowHtml(t, staffView) {
+      const last = t.messages[t.messages.length - 1];
+      return `<button class="ticket-row" onclick="openTicket('${t.id}')">
+        <span style="min-width:0"><strong>${esc(t.subject)}</strong>
+          <small>${esc(t.category)}${staffView ? " · " + esc(t.name) : ""} · ${t.messages.length} message${t.messages.length > 1 ? "s" : ""} · last: ${last.from === "support" ? "Support" : "Customer"}, ${fmtDate(t.updated)}</small></span>
+        <span class="status status-${t.status}">${t.status.toUpperCase()}</span>
+      </button>`;
+    }
+    function createTicket() {
+      const u = currentUser(); if (!u) return openAuth("login");
+      const subject = val("tSubject"), message = val("tMessage"), category = document.getElementById("tCat").value;
+      if (subject.length < 3) return setErr("tError", "Please add a short subject.");
+      if (message.length < 10) return setErr("tError", "Please describe the problem (10+ characters).");
+      const m = moderate(subject + " " + message, { allowContact: true }); if (!m.ok) return setErr("tError", m.reason);
+      const recent = getTickets().filter(t => t.email === u.email && Date.now() - t.created < 60000);
+      if (recent.length) return setErr("tError", "Please wait a minute before opening another ticket.");
+      const tickets = getTickets();
+      const t = { id: "t" + uid(), email: u.email, name: u.name, subject, category, status: "open", created: Date.now(), updated: Date.now(),
+        messages: [{ from: "user", author: u.name, text: message, date: Date.now() }] };
+      tickets.push(t); saveTickets(tickets);
+      renderSupport(); showToast("🛟 Ticket sent — we'll reply here soon."); openTicket(t.id);
+    }
+    function openTicket(id) {
+      const u = currentUser(); if (!u) return openAuth("login");
+      const t = getTickets().find(x => x.id === id);
+      if (!t || (t.email !== u.email && !isStaff(u))) return;
+      const staff = isStaff(u);
+      openModal(`
+        <h2>${esc(t.subject)}</h2>
+        <p class="sub"><span class="status status-${t.status}">${t.status.toUpperCase()}</span> · ${esc(t.category)} · opened ${fmtDate(t.created)}${staff ? " by " + esc(t.name) + " (" + esc(t.email) + ")" : ""}</p>
+        <div class="thread" id="thread">${t.messages.map(m => `
+          <div class="msg ${m.from}"><span class="from">${m.from === "support" ? '🎅 PRINTLAB Support <span class="muted">(' + esc(m.author) + ")</span>" : esc(m.author)} · <span class="muted">${fmtDate(m.date)}</span></span>${esc(m.text)}</div>`).join("")}</div>
+        ${t.status === "closed" && !staff ? '<div class="empty-state">This ticket is closed. Open a new one if you need more help.</div>' : `
+        <form class="form-grid" onsubmit="event.preventDefault(); replyTicket('${t.id}')">
+          ${staff ? '<p class="hint">✍️ You are replying <strong>as PRINTLAB Support</strong>.</p>' : ""}
+          <textarea id="tReply" maxlength="1500" placeholder="${staff ? "Write the support reply…" : "Write a reply…"}"></textarea>
+          <div class="form-error" id="tReplyError"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="primary-button" type="submit">${staff ? "🎅 REPLY AS SUPPORT" : "SEND REPLY"}</button>
+            ${staff ? `<button class="ghost-button" type="button" onclick="setTicketStatus('${t.id}','${t.status === "closed" ? "open" : "closed"}')">${t.status === "closed" ? "Reopen ticket" : "Close ticket"}</button>` : ""}
+          </div>
+        </form>`}`);
+      const th = document.getElementById("thread"); if (th) th.scrollTop = th.scrollHeight;
+    }
+    function replyTicket(id) {
+      const u = currentUser(); if (!u) return;
+      const tickets = getTickets();
+      const t = tickets.find(x => x.id === id);
+      if (!t || (t.email !== u.email && !isStaff(u))) return;
+      const text = val("tReply");
+      if (text.length < 2) return setErr("tReplyError", "Please write a message.");
+      const staff = isStaff(u);
+      const m = moderate(text, { allowContact: true, allowLinks: staff }); if (!m.ok) return setErr("tReplyError", m.reason);
+      // Only Admin / OP accounts can ever write as support
+      t.messages.push({ from: staff ? "support" : "user", author: u.name, text, date: Date.now() });
+      t.status = staff ? "answered" : "open";
+      t.updated = Date.now();
+      saveTickets(tickets); renderSupport(); openTicket(id);
+    }
+    function setTicketStatus(id, status) {
+      if (!isStaff(currentUser())) return;
+      const tickets = getTickets(); const t = tickets.find(x => x.id === id); if (!t) return;
+      t.status = status; t.updated = Date.now(); saveTickets(tickets); renderSupport(); openTicket(id);
+    }
+    function copyEmail() {
+      const done = () => showToast("📋 printlab3d@proton.me copied!");
+      if (navigator.clipboard) navigator.clipboard.writeText(ADMIN_EMAIL).then(done, () => showToast(ADMIN_EMAIL));
+      else showToast(ADMIN_EMAIL);
+    }
+
+    /* ================= BLOG ================= */
+    let postDraftImages = [];
+    function postedToday(u) {
+      const today = dayKey(Date.now());
+      return getPosts().some(p => p.email === u.email && dayKey(p.date) === today);
+    }
+    function renderBlog() { renderComposer(); renderFeed(); }
+    function renderComposer() {
+      const box = document.getElementById("blogComposer");
+      const u = currentUser();
+      const rules = `<div class="rules">✓ Up to 5 photos + text (${MAX_POST_CHARS} characters)<br>✓ One post per day<br>✓ Only customers with a completed order can post<br>✗ No bad language, links, emails or phone numbers<br>✗ Posts with 3 reports are hidden until reviewed</div>`;
+      if (!u) {
+        box.innerHTML = `<h3>✍️ Write a post</h3>${rules}<button class="primary-button" onclick="openAuth('login')">🔑 LOG IN TO POST</button>`; return;
+      }
+      if (!isBuyer(u) && !isStaff(u)) {
+        box.innerHTML = `<h3>✍️ Write a post</h3>${rules}<div class="empty-state">🔒 Posting unlocks after your first completed purchase. Place an order while logged in — once the seller marks it completed, you can post.</div>`; return;
+      }
+      if (!isStaff(u) && postedToday(u)) {
+        box.innerHTML = `<h3>✍️ Write a post</h3>${rules}<div class="empty-state">✅ You've already posted today. Come back tomorrow! 🎄</div>`; return;
+      }
+      box.innerHTML = `<h3>✍️ Write a post</h3>${rules}
+        <div class="form-grid">
+          <textarea id="postText" maxlength="${MAX_POST_CHARS}" placeholder="Show off your print, share a gift idea…" oninput="document.getElementById('postCount').textContent=this.value.length+' / ${MAX_POST_CHARS}'"></textarea>
+          <div class="char-count" id="postCount">0 / ${MAX_POST_CHARS}</div>
+          <div class="thumbs" id="postThumbs"></div>
+          <label class="image-picker" id="postPicker">📷 Add photos (<span id="photoCount">0</span>/${MAX_POST_IMAGES})
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple onchange="postImagesPicked(this)"></label>
+          <div class="form-error" id="postError"></div>
+          <button class="primary-button" onclick="publishPost()">📝 PUBLISH POST</button>
+          ${isStaff(u) ? '<p class="hint">Staff accounts are not limited to one post per day.</p>' : ""}
+        </div>`;
+      renderThumbs();
+    }
+    function renderThumbs() {
+      const el = document.getElementById("postThumbs"); if (!el) return;
+      el.innerHTML = postDraftImages.map((src, i) => `<div class="thumb"><img src="${esc(src)}" alt=""><button type="button" onclick="postDraftImages.splice(${i},1);renderThumbs()" aria-label="Remove photo">×</button></div>`).join("");
+      document.getElementById("photoCount").textContent = postDraftImages.length;
+      document.getElementById("postPicker").style.display = postDraftImages.length >= MAX_POST_IMAGES ? "none" : "";
+    }
+    async function postImagesPicked(input) {
+      setErr("postError", "");
+      const files = Array.from(input.files);
+      const space = MAX_POST_IMAGES - postDraftImages.length;
+      if (files.length > space) setErr("postError", `Only ${MAX_POST_IMAGES} photos per post — extra photos were skipped.`);
+      for (const f of files.slice(0, space)) {
+        try { postDraftImages.push(await compressImage(f, 1000, 0.75)); }
+        catch (err) { setErr("postError", err); }
+      }
+      input.value = "";
+      renderThumbs();
+    }
+    function publishPost() {
+      const u = currentUser();
+      if (!u) return openAuth("login");
+      if (!isBuyer(u) && !isStaff(u)) return setErr("postError", "Posting unlocks after your first completed purchase.");
+      if (!isStaff(u) && postedToday(u)) return setErr("postError", "You can only post once per day.");
+      const text = val("postText");
+      if (text.length < 3 && !postDraftImages.length) return setErr("postError", "Write something or add a photo.");
+      if (text.length > MAX_POST_CHARS) return setErr("postError", "Your post is too long.");
+      if (postDraftImages.length > MAX_POST_IMAGES) return setErr("postError", "Maximum 5 photos.");
+      const m = moderate(text); if (!m.ok) return setErr("postError", m.reason);
+      const images = postDraftImages.filter(s => safeSrc(s));
+      const posts = getPosts();
+      posts.push({ id: "b" + uid(), email: u.email, name: u.name, role: u.role, text, images, date: Date.now(), likes: [], reports: [] });
+      if (!savePosts(posts)) return setErr("postError", "Couldn't save — try fewer photos.");
+      postDraftImages = [];
+      renderBlog();
+      showToast("📝 Your post is live!");
+    }
+    function renderFeed() {
+      const feed = document.getElementById("blogFeed");
+      const u = currentUser();
+      const staff = isStaff(u);
+      const posts = getPosts().sort((a, b) => b.date - a.date)
+        .filter(p => (p.reports || []).length < 3 || staff || (u && p.email === u.email));
+      if (!posts.length) { feed.innerHTML = '<div class="empty-state">No posts yet — be the first to share your print! 📸</div>'; return; }
+      const users = getUsers();
+      feed.innerHTML = posts.map(p => {
+        const author = users.find(x => x.email === p.email);
+        const role = author ? author.role : p.role;
+        const liked = u && p.likes.includes(u.email);
+        const reported = u && (p.reports || []).includes(u.email);
+        const imgs = (p.images || []).map(safeSrc).filter(Boolean);
+        const hidden = (p.reports || []).length >= 3;
+        return `<article class="post ${staff && (p.reports || []).length ? "flagged" : ""}">
+          <div class="post-head">
+            <div class="avatar">${esc((p.name || "?").charAt(0).toUpperCase())}</div>
+            <div><strong>${esc(p.name)}</strong> ${role === "admin" || role === "op" ? roleBadge(role) : '<span class="role-badge buyer-badge">✓ BUYER</span>'}
+              <small>${fmtDate(p.date)}${staff && p.reports.length ? " · 🚩 " + p.reports.length + " report(s)" + (hidden ? " · hidden from public" : "") : ""}</small></div>
+          </div>
+          ${p.text ? `<div class="post-text">${esc(p.text)}</div>` : ""}
+          ${imgs.length ? `<div class="post-images n${imgs.length}">${imgs.map((src, i) => `<button type="button" onclick="viewImage('${p.id}',${i})"><img src="${esc(src)}" alt="Photo by ${esc(p.name)}" loading="lazy"></button>`).join("")}</div>` : ""}
+          <div class="post-actions">
+            <button class="${liked ? "liked" : ""}" onclick="toggleLike('${p.id}')">${liked ? "❤️" : "🤍"} ${p.likes.length}</button>
+            ${u && u.email !== p.email ? `<button onclick="reportPost('${p.id}')" ${reported ? "disabled" : ""}>${reported ? "🚩 Reported" : "🚩 Report"}</button>` : ""}
+            ${u && (u.email === p.email || staff) ? `<button onclick="deletePost('${p.id}')">🗑 Delete</button>` : ""}
+          </div>
+        </article>`;
+      }).join("");
+    }
+    function viewImage(postId, i) {
+      const p = getPosts().find(x => x.id === postId); if (!p) return;
+      const src = safeSrc(p.images[i]); if (!src) return;
+      openModal(`<h2>${esc(p.name)}'s photo ${i + 1}/${p.images.length}</h2><img class="lightbox-img" src="${esc(src)}" alt="">
+        <div style="display:flex;justify-content:space-between;margin-top:12px">
+          <button class="ghost-button" ${i === 0 ? "disabled" : ""} onclick="viewImage('${p.id}',${i - 1})">← Prev</button>
+          <button class="ghost-button" ${i >= p.images.length - 1 ? "disabled" : ""} onclick="viewImage('${p.id}',${i + 1})">Next →</button>
+        </div>`, true);
+    }
+    function toggleLike(id) {
+      const u = currentUser(); if (!u) return openAuth("login");
+      const posts = getPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.likes = p.likes.includes(u.email) ? p.likes.filter(e => e !== u.email) : p.likes.concat(u.email);
+      savePosts(posts); renderFeed();
+    }
+    function reportPost(id) {
+      const u = currentUser(); if (!u) return openAuth("login");
+      const posts = getPosts(); const p = posts.find(x => x.id === id); if (!p) return;
+      p.reports = p.reports || [];
+      if (!p.reports.includes(u.email)) p.reports.push(u.email);
+      savePosts(posts); renderFeed(); showToast("🚩 Thanks — the team will review this post.");
+    }
+    function deletePost(id, fromDash) {
+      const u = currentUser();
+      const p = getPosts().find(x => x.id === id);
+      if (!p || !u || !(u.email === p.email || isStaff(u))) return;
+      confirmAction("Delete this post permanently?", () => {
+        savePosts(getPosts().filter(x => x.id !== id)); renderBlog(); showToast("🗑 Post deleted.");
+        if (fromDash) openDashboard("moderation");
+      });
+    }
+
+    /* ---------------- image compression ---------------- */
+    function compressImage(file, maxSide, quality) {
+      return new Promise((resolve, reject) => {
+        if (!/^image\/(png|jpe?g|webp|gif)$/i.test(file.type)) return reject("Only PNG, JPG, WEBP or GIF images are allowed.");
+        if (file.size > 10 * 1024 * 1024) return reject("Each image must be under 10 MB.");
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement("canvas");
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#151b19"; ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject("That file couldn't be read as an image.");
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject("That file couldn't be read.");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ---------------- animations ---------------- */
+    function observeElements() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+        });
+      }, { threshold: .1 });
+      document.querySelectorAll(".product-card:not(.visible), .reveal:not(.visible)").forEach(el => observer.observe(el));
+    }
+
+    function initSnowfall() {
+      const canvas = document.getElementById("snowCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const flakeCount = Math.min(95, Math.floor(width / 14));
+      const flakes = Array.from({ length: flakeCount }, () => ({
+        x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2.8 + 1,
+        speedY: Math.random() * 1.1 + 0.45, speedX: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.6 + 0.25, swayOffset: Math.random() * Math.PI * 2
+      }));
+      window.addEventListener("resize", () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+      let tick = 0;
+      function animateSnow() {
+        ctx.clearRect(0, 0, width, height);
+        tick += 0.015;
+        for (const f of flakes) {
+          f.y += f.speedY;
+          f.x += f.speedX + Math.sin(tick + f.swayOffset) * 0.35;
+          if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+          if (f.x > width + 5) f.x = -5;
+          if (f.x < -5) f.x = width + 5;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animateSnow);
+      }
+      animateSnow();
+    }
+
+    /* ================= HERO (editable by Admin / OP) ================= */
+    const DEFAULT_HERO = {
+      image: "images/christmas-trees.webp",
+      alt: "Row of 3D printed spiral Christmas trees",
+      caption: "",
+      fallback: "3D printed Christmas trees",
+      badge: "40% OFF",
+      badgeSmall: "Xmas Deal"
+    };
+    function getHero() { return Object.assign({}, DEFAULT_HERO, DB.get("hero", {})); }
+    function heroImageFailed() {
+      const img = document.getElementById("heroImg");
+      img.style.display = "none";
+      document.getElementById("heroFallback").style.display = "";
+    }
+    function renderHero() {
+      const h = getHero();
+      const img = document.getElementById("heroImg");
+      const src = safeSrc(h.image);
+      document.getElementById("heroFallbackText").textContent = h.fallback;
+      document.getElementById("heroFallback").style.display = src ? "none" : "";
+      if (src) {
+        img.style.display = "";
+        if (img.getAttribute("src") !== src) img.src = src;
+        else if (img.complete && img.naturalWidth === 0) heroImageFailed();
+      } else img.style.display = "none";
+      img.alt = h.alt || h.fallback;
+      document.getElementById("heroCaption").textContent = h.caption;
+      document.getElementById("heroBadgeMain").textContent = h.badge;
+      document.getElementById("heroBadgeSmall").textContent = h.badgeSmall;
+      document.getElementById("heroBadge").style.display = h.badge || h.badgeSmall ? "" : "none";
+      document.getElementById("heroTools").innerHTML = isStaff(currentUser())
+        ? '<button type="button" onclick="openHeroEditor()">✎ Edit picture &amp; text</button>' : "";
+    }
+    let heroDraftImage = "";
+    function openHeroEditor() {
+      if (!isStaff(currentUser())) return showToast("Only Admin or OP accounts can edit this.");
+      const h = getHero();
+      heroDraftImage = h.image;
+      const src = safeSrc(h.image);
+      openModal(`
+        <h2>Edit hero picture</h2>
+        <p class="sub">The big picture next to "Made to move". Changes show straight away.</p>
+        <form class="form-grid" onsubmit="event.preventDefault(); saveHero()">
+          <label>Picture</label>
+          <img class="img-preview" id="heroPreview" src="${esc(src)}" alt="" style="${src ? "" : "display:none"}">
+          <label class="image-picker">📷 Upload a picture<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onchange="heroImagePicked(this)"></label>
+          <input id="heroUrl" placeholder="…or paste an image URL / path (https://… or images/name.webp)" value="${String(h.image).startsWith("data:") ? "" : esc(h.image)}" oninput="heroUrlTyped(this.value)">
+          <button type="button" class="ghost-button" onclick="heroDraftImage='';document.getElementById('heroPreview').style.display='none';document.getElementById('heroUrl').value=''">Remove picture (show text only)</button>
+          <label for="heroCaptionIn">Caption on the picture (leave empty to hide)</label>
+          <input id="heroCaptionIn" maxlength="120" value="${esc(h.caption)}" placeholder="e.g. New: spiral Christmas trees in 6 colours">
+          <label for="heroFallbackIn">Text shown when there is no picture</label>
+          <input id="heroFallbackIn" maxlength="60" value="${esc(h.fallback)}">
+          <label for="heroAltIn">Picture description (for screen readers)</label>
+          <input id="heroAltIn" maxlength="150" value="${esc(h.alt)}">
+          <label>Corner badge</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <input id="heroBadgeIn" maxlength="14" value="${esc(h.badge)}" placeholder="40% OFF">
+            <input id="heroBadgeSmallIn" maxlength="18" value="${esc(h.badgeSmall)}" placeholder="Xmas Deal">
+          </div>
+          <div class="form-error" id="heroError"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary-button" type="submit">💾 SAVE</button>
+            <button class="ghost-button" type="button" onclick="resetHero()">Reset to default</button>
+          </div>
+        </form>`);
+    }
+    function heroImagePicked(input) {
+      const file = input.files[0]; if (!file) return;
+      compressImage(file, 1400, 0.82).then(data => {
+        heroDraftImage = data;
+        const pv = document.getElementById("heroPreview"); pv.src = data; pv.style.display = "";
+        document.getElementById("heroUrl").value = "";
+      }).catch(err => setErr("heroError", err));
+    }
+    function heroUrlTyped(v) {
+      v = v.trim();
+      const pv = document.getElementById("heroPreview");
+      if (safeSrc(v)) { heroDraftImage = v; pv.src = v; pv.style.display = ""; }
+      else if (!v) { heroDraftImage = ""; pv.style.display = "none"; }
+    }
+    function saveHero() {
+      if (!isStaff(currentUser())) return;
+      const hero = {
+        image: safeSrc(heroDraftImage) ? heroDraftImage : "",
+        caption: val("heroCaptionIn"),
+        fallback: val("heroFallbackIn") || DEFAULT_HERO.fallback,
+        alt: val("heroAltIn"),
+        badge: val("heroBadgeIn"),
+        badgeSmall: val("heroBadgeSmallIn")
+      };
+      if (!DB.set("hero", hero)) return setErr("heroError", "Could not save — try a smaller picture.");
+      renderHero(); closeModal(); showToast("✅ Hero picture updated.");
+    }
+    function resetHero() {
+      if (!isStaff(currentUser())) return;
+      DB.set("hero", {}); renderHero(); closeModal(); showToast("Hero reset to default.");
+    }
+
+    function refreshAll() {
+      renderHero();
+      renderAccountArea();
+      renderProducts();
+      renderReviewsSection();
+      renderSupport();
+      renderBlog();
+    }
+
+    // Keep tabs in sync if the site is open in several tabs
+    window.addEventListener("storage", e => { if (e.key && e.key.startsWith(STORE_PREFIX)) refreshAll(); });
+
+    /* ================= SAVE / PUBLISH / RESTORE =================
+       Browser memory is tied to one browser + one web address, so a new
+       version of the site starts empty. Two fixes:
+       1) "printlab-data.json" published next to index.html: every visitor
+          and every new version of the site loads products, photos, hero,
+          reviews and blog posts from it automatically.
+       2) Full private backup (.json) incl. accounts, orders and tickets that
+          the Admin can restore into any new version.
+    ================================================================== */
+    /* ================= GIFT CODES =================
+       Codes are stored as a hash, so the published data file never shows
+       the real code text. Only Admin / OP see the plain code in their dashboard.
+    ================================================= */
+    const CODE_TYPES = {
+      percent: "Percent off the whole order",
+      freeitem: "One item free",
+      bogo: "Buy 1, get 1 free",
+      freeshop: "FREE SHOP — everything free"
+    };
+    function getCodes() { return DB.get("codes", []); }
+    function saveCodes(c) { return DB.set("codes", c); }
+    function normCode(c) { return String(c || "").toUpperCase().replace(/\s+/g, "").trim(); }
+    function codeHash(c) { return sha256("printlab$code$" + normCode(c)); }
+    function findCode(text) { const h = codeHash(text); return getCodes().find(c => c.hash === h) || null; }
+
+    function describeCode(c) {
+      if (!c) return "";
+      if (c.type === "percent") return c.percent >= 100 ? "100% off your whole order" : `-${c.percent}% off your whole order`;
+      if (c.type === "freeitem") {
+        if (c.productId && c.productId !== "any") {
+          const p = getProducts().find(x => x.id === c.productId);
+          return "One " + (p ? p.name : "item") + " free";
+        }
+        return "Your cheapest item is free";
+      }
+      if (c.type === "bogo") return "Buy 1, get 1 free (cheaper item of each pair is free)";
+      if (c.type === "freeshop") return "FREE SHOP — everything in your bag is free";
+      return "";
+    }
+    function codeExpiryText(c) {
+      if (!c.expires) return "Never expires";
+      return (Date.now() > c.expires ? "Expired " : "Valid until ") + fmtDate(c.expires);
+    }
+    function codeUsesText(c) { return (c.uses || []).length + " / " + (c.maxUses ? c.maxUses : "∞") + " uses"; }
+    function codeStatus(c) {
+      if (c.disabled) return ["closed", "DISABLED"];
+      if (c.expires && Date.now() > c.expires) return ["cancelled", "EXPIRED"];
+      if (c.maxUses && (c.uses || []).length >= c.maxUses) return ["closed", "USED UP"];
+      return ["completed", "ACTIVE"];
+    }
+    // Returns { ok, reason, code }
+    function checkCode(text, user) {
+      const c = findCode(text);
+      if (!normCode(text)) return { ok: false, reason: "Please enter a code." };
+      if (!c) return { ok: false, reason: "This code doesn't exist." };
+      if (c.disabled) return { ok: false, reason: "This code has been disabled." };
+      if (c.expires && Date.now() > c.expires) return { ok: false, reason: "This code has expired." };
+      if (c.maxUses && (c.uses || []).length >= c.maxUses) return { ok: false, reason: "This code has already been used the maximum number of times." };
+      if (c.perAccount) {
+        if (!user) return { ok: false, reason: "Please log in to use this code (one use per account)." };
+        const uses = c.uses || [];
+        if (uses.includes(user.email) || uses.includes(sha256("printlab$use$" + user.email))) return { ok: false, reason: "You have already used this code." };
+      }
+      return { ok: true, code: c };
+    }
+    // How much the code takes off the current bag
+    function computeDiscount(items, c) {
+      const total = items.reduce((s, i) => s + i.price, 0);
+      if (!c || !items.length) return 0;
+      let d = 0;
+      if (c.type === "percent") d = total * Math.min(100, Math.max(0, c.percent)) / 100;
+      else if (c.type === "freeshop") d = total;
+      else if (c.type === "freeitem") {
+        const pool = c.productId && c.productId !== "any" ? items.filter(i => i.productId === c.productId) : items;
+        if (pool.length) d = Math.min.apply(null, pool.map(i => i.price));
+      } else if (c.type === "bogo") {
+        const prices = items.map(i => i.price).sort((a, b) => b - a);
+        for (let k = 1; k < prices.length; k += 2) d += prices[k];
+      }
+      return Math.min(total, Math.round(d * 100) / 100);
+    }
+    function appliedCode() {
+      const text = DB.get("appliedCode", "");
+      if (!text) return null;
+      const r = checkCode(text, currentUser());
+      if (!r.ok) { DB.set("appliedCode", ""); return null; }
+      return { text: normCode(text), code: r.code };
+    }
+
+    /* ---- customer: gift code overlay ---- */
+    function openGiftCode() {
+      const a = appliedCode();
+      openModal(`
+        <h2>🎁 Gift code</h2>
+        <p class="sub">Got a code from PRINTLAB? Enter it below. The discount is applied to your bag.</p>
+        ${a ? `<div class="list-row"><div><strong>${esc(a.text)}</strong> <span class="status status-completed">APPLIED</span><small>${esc(describeCode(a.code))}</small></div>
+              <div class="actions"><button class="danger-button small-button" onclick="removeGiftCode(true)">Remove</button></div></div>` : ""}
+        <form class="form-grid" onsubmit="event.preventDefault(); applyGiftCode()">
+          <input id="giftInput" class="gift-input" maxlength="24" placeholder="ENTER CODE" autocomplete="off" spellcheck="false">
+          <div class="form-error" id="giftError"></div>
+          <button class="primary-button" type="submit">🎁 APPLY CODE</button>
+        </form>`);
+      setTimeout(() => { const i = document.getElementById("giftInput"); if (i) i.focus(); }, 60);
+    }
+    function applyGiftCode() {
+      const text = val("giftInput");
+      const r = checkCode(text, currentUser());
+      if (!r.ok) return setErr("giftError", r.reason);
+      DB.set("appliedCode", normCode(text));
+      updateCart();
+      const d = computeDiscount(cart, r.code);
+      closeModal();
+      showToast("🎁 Code applied: " + describeCode(r.code) + (cart.length && !d ? " (add an eligible item to your bag)" : ""));
+    }
+    function removeGiftCode(reopen) {
+      DB.set("appliedCode", ""); updateCart();
+      if (reopen) openGiftCode(); else showToast("Code removed.");
+    }
+
+    /* ---- staff: create & manage codes ---- */
+    function randomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let s = "XMAS-";
+      for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+      return s;
+    }
+    function dashCodes() {
+      const codes = getCodes().sort((a, b) => b.created - a.created);
+      const percentOptions = [];
+      for (let p = 5; p <= 100; p += 5) percentOptions.push(`<option value="percent:${p}">-${p}%</option>`);
+      const productOptions = getProducts().map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+      return `<h3>Create a gift code</h3>
+        <form class="form-grid" onsubmit="event.preventDefault(); createCode()">
+          <label for="gcCode">Code</label>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+            <input id="gcCode" class="gift-input" maxlength="24" placeholder="e.g. XMAS10" autocomplete="off" spellcheck="false">
+            <button type="button" class="ghost-button" onclick="document.getElementById('gcCode').value=randomCode()">🎲 Random</button>
+          </div>
+          <label for="gcEffect">What it does</label>
+          <select id="gcEffect" onchange="document.getElementById('gcProductWrap').style.display=this.value==='freeitem'?'':'none'">
+            <optgroup label="Discount on the whole order">${percentOptions.join("")}</optgroup>
+            <optgroup label="Special">
+              <option value="freeitem">🎁 One item free</option>
+              <option value="bogo">🎄 Buy 1, get 1 free</option>
+              <option value="freeshop">⭐ FREE SHOP — everything free</option>
+            </optgroup>
+          </select>
+          <div id="gcProductWrap" class="form-grid" style="display:none">
+            <label for="gcProduct">Which item is free?</label>
+            <select id="gcProduct"><option value="any">Any — the cheapest item in the bag</option>${productOptions}</select>
+          </div>
+          <label for="gcDuration">How long it lasts</label>
+          <select id="gcDuration" onchange="document.getElementById('gcForWrap').style.display=this.value==='for'?'':'none';document.getElementById('gcUntilWrap').style.display=this.value==='until'?'':'none'">
+            <option value="forever">♾ Forever (never expires)</option>
+            <option value="for">⏱ For a period of time</option>
+            <option value="until">📅 Until a date</option>
+          </select>
+          <div id="gcForWrap" style="display:none;grid-template-columns:1fr 1fr;gap:8px" class="form-grid">
+            <input id="gcForN" type="number" min="1" value="7">
+            <select id="gcForUnit"><option value="3600000">hours</option><option value="86400000" selected>days</option><option value="604800000">weeks</option></select>
+          </div>
+          <div id="gcUntilWrap" style="display:none"><input id="gcUntil" type="datetime-local"></div>
+          <label for="gcMax">How many times it can be used (0 = unlimited)</label>
+          <input id="gcMax" type="number" min="0" step="1" value="0">
+          <label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="gcPerAccount" style="width:auto" checked> Each account can use it only once (requires login)</label>
+          <div class="form-error" id="gcError"></div>
+          <button class="primary-button" type="submit">💾 SAVE CODE</button>
+        </form>
+        <h3 style="margin-top:24px">Your codes (${codes.length})</h3>
+        ${codes.length ? codes.map(c => {
+          const st = codeStatus(c);
+          return `<div class="list-row">
+            <div style="min-width:0;flex:1"><strong class="gift-code-text">${esc(c.code || "••••••")}</strong> <span class="status status-${st[0]}">${st[1]}</span>
+              <small>${esc(describeCode(c))}</small>
+              <small>${codeExpiryText(c)} · ${codeUsesText(c)}${c.perAccount ? " · once per account" : ""} · by ${esc(c.createdBy || "?")}</small></div>
+            <div class="actions">
+              ${c.code ? `<button class="ghost-button small-button" onclick="copyText('${esc(c.code)}')">Copy</button>` : ""}
+              <button class="ghost-button small-button" onclick="toggleCode('${c.id}')">${c.disabled ? "Enable" : "Disable"}</button>
+              <button class="danger-button small-button" onclick="deleteCode('${c.id}')">Delete</button>
+            </div></div>`;
+        }).join("") : '<div class="empty-state">No codes yet.</div>'}
+        <p class="hint" style="margin-top:12px">Tip: after creating codes, download a new printlab-data.json in "Save &amp; publish" so the codes work on the live site. The file only contains a scrambled version of each code, never the code itself.</p>`;
+    }
+    function createCode() {
+      const u = currentUser(); if (!isStaff(u)) return;
+      const text = normCode(val("gcCode"));
+      if (!/^[A-Z0-9-]{3,24}$/.test(text)) return setErr("gcError", "Code must be 3–24 characters: letters, numbers or dashes.");
+      if (findCode(text)) return setErr("gcError", "This code already exists.");
+      const effect = document.getElementById("gcEffect").value;
+      const c = { id: "g" + uid(), hash: codeHash(text), code: text, created: Date.now(), createdBy: u.name, uses: [] };
+      if (effect.startsWith("percent:")) { c.type = "percent"; c.percent = Number(effect.split(":")[1]); }
+      else c.type = effect;
+      if (c.type === "freeitem") c.productId = document.getElementById("gcProduct").value;
+      const dur = document.getElementById("gcDuration").value;
+      if (dur === "forever") c.expires = null;
+      else if (dur === "for") {
+        const n = Number(document.getElementById("gcForN").value);
+        if (!(n > 0)) return setErr("gcError", "Enter how long the code lasts.");
+        c.expires = Date.now() + n * Number(document.getElementById("gcForUnit").value);
+      } else {
+        const t = new Date(document.getElementById("gcUntil").value).getTime();
+        if (!t || t <= Date.now()) return setErr("gcError", "Choose a date in the future.");
+        c.expires = t;
+      }
+      const max = Number(document.getElementById("gcMax").value);
+      if (!(max >= 0) || Math.floor(max) !== max) return setErr("gcError", "Uses must be a whole number (0 = unlimited).");
+      c.maxUses = max;
+      c.perAccount = document.getElementById("gcPerAccount").checked;
+      const codes = getCodes(); codes.push(c); saveCodes(codes);
+      showToast("🎁 Code " + text + " saved!");
+      openDashboard("codes");
+    }
+    function toggleCode(id) {
+      if (!isStaff(currentUser())) return;
+      const codes = getCodes(); const c = codes.find(x => x.id === id); if (!c) return;
+      c.disabled = !c.disabled; saveCodes(codes); updateCart(); openDashboard("codes");
+    }
+    function deleteCode(id) {
+      if (!isStaff(currentUser())) return;
+      confirmAction("Delete this gift code?", () => {
+        saveCodes(getCodes().filter(x => x.id !== id)); updateCart(); showToast("Code deleted."); openDashboard("codes");
+      });
+    }
+    function copyText(t) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => showToast("📋 " + t + " copied!"), () => showToast(t));
+      else showToast(t);
+    }
+
+    // Codes for the public file: scrambled (hash only), uses kept as a count
+    function publicCodes() {
+      return getCodes().map(c => ({ id: c.id, hash: c.hash, type: c.type, percent: c.percent, productId: c.productId,
+        expires: c.expires, maxUses: c.maxUses, perAccount: c.perAccount, disabled: !!c.disabled, created: c.created,
+        createdBy: c.createdBy, uses: (c.uses || []).map(e => c.perAccount ? sha256("printlab$use$" + e) : "x"), code: "" }));
+    }
+    const PUBLIC_KEYS = ["products", "hero", "reviews", "posts"];
+    const ALL_KEYS = ["users", "products", "hero", "reviews", "posts", "tickets", "orders", "pendingOps", "codes"];
+    const PUBLIC_FILE = "printlab-data.json";
+
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+    function collect(keys) {
+      const data = {};
+      keys.forEach(k => { const v = DB.get(k, null); if (v !== null) data[k] = v; });
+      return data;
+    }
+    function sizeLabel(obj) {
+      const kb = Math.round(JSON.stringify(obj).length / 1024);
+      return kb > 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
+    }
+    function dashBackup() {
+      const pub = collect(PUBLIC_KEYS), all = collect(ALL_KEYS);
+      const last = DB.get("seedInfo", null);
+      return `<h3>🌍 Publish shop content for everyone</h3>
+        <p class="hint" style="margin-bottom:12px">Downloads <strong>${PUBLIC_FILE}</strong> with your products, photos, hero picture, reviews and blog posts (no passwords, orders or tickets).
+        Put this file <strong>next to index.html</strong> in the folder you upload to Netlify. Every visitor — and every new version of the site — will then load this content automatically.
+        Do it again whenever you change products.</p>
+        <button class="primary-button" onclick="exportPublic()">🌍 DOWNLOAD ${PUBLIC_FILE} (${sizeLabel(pub)})</button>
+        <p class="hint" style="margin-top:8px">${last ? "This browser last loaded a published file from " + fmtDate(last.exported) + "." : "No published file has been loaded in this browser yet."}</p>
+
+        <h3 style="margin-top:24px">🔒 Full private backup</h3>
+        <p class="hint" style="margin-bottom:12px">Everything in this browser, including accounts, orders, tickets and the team list. <strong>Never upload this file to the website</strong> — keep it on your computer and use it to restore data into a new version of the site or another browser.</p>
+        <button class="ghost-button" onclick="exportFull()">⬇ Download full backup (${sizeLabel(all)})</button>
+
+        <h3 style="margin-top:24px">♻️ Restore from a file</h3>
+        <p class="hint" style="margin-bottom:12px">Load a full backup or a published file. Items are <strong>merged</strong>: nothing already in this browser is deleted, newer versions of the same item win.</p>
+        <label class="image-picker">📂 Choose a .json backup<input type="file" accept="application/json,.json" onchange="importBackupFile(this)"></label>
+        <div class="form-error" id="backupError"></div>`;
+    }
+    function exportPublic() {
+      if (!isStaff(currentUser())) return;
+      const data = collect(PUBLIC_KEYS);
+      data.codes = publicCodes();
+      const exported = Date.now();
+      downloadJson({ app: "printlab", kind: "public", version: 1, exported, data }, PUBLIC_FILE);
+      DB.set("seedInfo", { exported }); // this browser already has this content
+      showToast("🌍 Upload " + PUBLIC_FILE + " next to index.html on Netlify.");
+    }
+    function exportFull() {
+      if (!isStaff(currentUser())) return;
+      const d = new Date();
+      const stamp = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      downloadJson({ app: "printlab", kind: "full", version: 1, exported: Date.now(), data: collect(ALL_KEYS) }, "printlab-backup-" + stamp + ".json");
+      showToast("🔒 Backup downloaded — keep it private.");
+    }
+
+    // Merge arrays of objects by id; incoming wins when it is newer
+    function mergeById(local, incoming, stamp) {
+      const map = new Map();
+      (local || []).forEach(x => map.set(x.id || x.email, x));
+      (incoming || []).forEach(x => {
+        const key = x.id || x.email;
+        const cur = map.get(key);
+        if (!cur || (stamp(x) || 0) >= (stamp(cur) || 0)) map.set(key, x);
+      });
+      return Array.from(map.values());
+    }
+    function applyData(data, opts) {
+      opts = opts || {};
+      if (!data || typeof data !== "object") return false;
+      if (Array.isArray(data.products)) {
+        // Published catalogue is the source of truth for products
+        saveProducts(opts.replaceProducts ? data.products : mergeById(getProducts(), data.products, () => 1));
+      }
+      if (data.hero && typeof data.hero === "object") DB.set("hero", data.hero);
+      if (Array.isArray(data.reviews)) saveReviews(mergeById(getReviews(), data.reviews, r => r.date));
+      if (Array.isArray(data.posts)) savePosts(mergeById(getPosts(), data.posts, p => p.date));
+      if (Array.isArray(data.tickets)) saveTickets(mergeById(getTickets(), data.tickets, t => t.updated));
+      if (Array.isArray(data.orders)) saveOrders(mergeById(getOrders(), data.orders, o => o.date));
+      if (Array.isArray(data.users)) {
+        const merged = mergeById(getUsers(), data.users.filter(u => u && u.email && u.passHash), () => 1);
+        saveUsers(merged);
+      }
+      if (Array.isArray(data.codes)) {
+        // Keep the plain code text if this browser already knows it
+        const local = getCodes();
+        const merged = mergeById(local, data.codes, c => (c.uses || []).length);
+        merged.forEach(c => { const l = local.find(x => x.id === c.id); if (l && l.code && !c.code) c.code = l.code; });
+        saveCodes(merged);
+      }
+      if (Array.isArray(data.pendingOps)) DB.set("pendingOps", Array.from(new Set(DB.get("pendingOps", []).concat(data.pendingOps))));
+      initData(); // re-checks that the Admin account is intact
+      return true;
+    }
+    function importBackupFile(input) {
+      if (!isStaff(currentUser())) return;
+      const file = input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        let json;
+        try { json = JSON.parse(reader.result); } catch (e) { return setErr("backupError", "This file isn't a valid backup."); }
+        if (!json || json.app !== "printlab" || !json.data) return setErr("backupError", "This file isn't a PRINTLAB backup.");
+        confirmAction("Merge " + (json.kind === "full" ? "the full backup" : "the published file") + " from " + fmtDate(json.exported) + " into this browser?", () => {
+          if (!applyData(json.data, { replaceProducts: false })) return showToast("Could not restore.");
+          refreshAll();
+          showToast("♻️ Data restored!");
+          openDashboard("backup");
+        });
+      };
+      reader.readAsText(file);
+    }
+    // Load the published content file that sits next to index.html
+    async function loadPublishedData() {
+      if (location.protocol === "file:") return;
+      try {
+        const res = await fetch(PUBLIC_FILE + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || json.app !== "printlab" || !json.data || !json.exported) return;
+        const seen = DB.get("seedInfo", null);
+        if (seen && seen.exported >= json.exported) return; // already applied this version
+        // Only public content is ever taken from the published file
+        const pub = {};
+        PUBLIC_KEYS.forEach(k => { if (json.data[k] !== undefined) pub[k] = json.data[k]; });
+        if (Array.isArray(json.data.codes)) pub.codes = json.data.codes.map(c => Object.assign({}, c, { code: "" }));
+        applyData(pub, { replaceProducts: true });
+        DB.set("seedInfo", { exported: json.exported });
+        refreshAll();
+      } catch (e) { /* no published file yet — that's fine */ }
+    }
+
+    window.addEventListener("load", () => {
+      initData();
+      refreshAll();
+      loadPublishedData();
+      updateCart();
+      observeElements();
+      initSnowfall();
+    });
+
+  </script>
+</body>
+</html>
